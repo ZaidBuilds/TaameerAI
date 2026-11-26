@@ -1,0 +1,53 @@
+# Taameer AI
+
+> Web & AI studio. Websites that bring customers, AI that handles them. Taameer means building. Founded in 2026 in Meerut, India. Serving growing businesses in India, the Gulf, the UK and worldwide.
+
+Taameer AI builds websites and landing pages, AI voice receptionists, WhatsApp and website chat agents, n8n workflow automations, custom RAG agents and full-stack AI web apps. Every engagement starts with a free 30-minute consultation and a written audit delivered within 24 hours. Services are grouped in three pillars: Get customers, Answer customers, Run the business.
+
+## Sharpest Offer
+- [Taameer Voice for Clinics](https://taameer.ai/services/ai-voice-agents): 24/7 AI receptionist on your existing clinic number in Hindi and English. Answers missed, lunch-hour and after-hours calls, checks Google Calendar availability, books appointments and sends WhatsApp confirmations. Built with VAPI, Twilio, n8n and Google Calendar.
+
+## Industries
+- [Industries](https://taameer.ai/industries): Clinics, coaching and education, real estate, and shops and local services.
+- [AI Front Desk for Clinics](https://taameer.ai/industries/clinics): Hindi/English AI receptionist, calendar booking and WhatsApp confirmation for dental, eye, skin, physio, IVF clinics and labs. Includes a missed-call cost calculator and three packages: Missed-Call Rescue (from ₹19,999 + ₹2,999/mo), AI Front Desk (₹44,999 + ₹6,999/mo), Clinic Growth System (₹89,999+ + ₹14,999/mo).
+- [Coaching & Education](https://taameer.ai/industries/education): Learning platforms, Razorpay payments, Zoom classes and WhatsApp updates for coaching institutes, based on the live Gyannova build.
+
+## Services
+- [All Services](https://taameer.ai/services): Six services in three pillars (Get customers, Answer customers, Run the business), with timelines and transparent starting pricing.
+- [Taameer Web — Websites & Landing Pages](https://taameer.ai/services/websites): Custom, fast websites and ad landing pages wired to WhatsApp, calls and booking, search-ready from launch (7 to 21 working days).
+- [Taameer Voice — AI Voice Agents](https://taameer.ai/services/ai-voice-agents): 24/7 AI call answering and appointment booking for clinics and service businesses (7 to 14 working days).
+- [Taameer Chat — WhatsApp & Chat Agents](https://taameer.ai/services/whatsapp-chat-agents): Instant replies, lead qualification and booking on official WhatsApp Business Platform and web chat (7 to 12 working days).
+- [Taameer Flow — Workflow Automation](https://taameer.ai/services/workflow-automation): n8n pipelines connecting forms, CRM, Google Sheets, email and payments (3 to 10 working days).
+- [Taameer Agents — Custom AI Agents](https://taameer.ai/services/custom-ai-agents): Document-grounded RAG agents with source citations and optional local-model privacy (10 to 21 working days).
+- [Taameer Apps — AI-Powered Web Apps](https://taameer.ai/services/ai-web-apps): End-to-end Next.js platforms with Razorpay payments, dashboards and WhatsApp updates (3 to 8 weeks).
+
+## Pricing
+- Consultation and written AI audit: Free (30-minute call, written plan within 24 hours, yours to keep).
+- Implementation: From ₹19,999 INR / $499 USD (fixed quote after the audit).
+- Care plan (optional): From ₹2,999 INR / $79 USD per month.
+- Third-party usage (call minutes, Meta WhatsApp conversation fees, AI tokens): Billed at cost with zero markup.
+
+## Case Studies & Real Builds
+- [Work Index](https://taameer.ai/work): Real client projects, live platforms, in-house products and built systems.
+- [Gyannova](https://taameer.ai/work/gyannova): Live client education platform (gyannovaedu.com) with Razorpay payments, automated Zoom class creation and WhatsApp reminders.
+- [Ray](https://taameer.ai/work/ray): In-house Hindi/English AI voice receptionist demo for clinics using VAPI, Twilio, n8n and Google Calendar.
+- [ICanTake](https://taameer.ai/work/icantake): Live two-sided marketplace (icantake.in) for verified college guest lecturers and FDP experts.
+- [Subharti Smart Assistant](https://taameer.ai/work/subharti): Built RAG chatbot answering student questions from university PDFs using Qdrant and Ollama.
+- [JantaX](https://taameer.ai/work/jantax): In-design civic accountability MVP for Meerut, making the five-level governance chain (Gram Panchayat to MP) readable from eGramSwaraj and PFMS data.
+- [50+ automation workflows](https://taameer.ai/work/automations): Library of 50+ self-hosted n8n workflows for lead capture, booking, reminders and reporting, across clients and in-house.
+
+## Guides (Leak Report)
+- [Articles](https://taameer.ai/articles): Practical breakdowns of where clinics and SMBs lose time and leads, and how automation fixes them.
+- [6 Missed Calls a Day at a Clinic](https://taameer.ai/articles/missed-clinic-calls)
+- [Late WhatsApp Replies Lose Warm Leads](https://taameer.ai/articles/late-whatsapp-replies)
+- [Cutting Clinic No-Shows With WhatsApp Reminders](https://taameer.ai/articles/appointment-no-shows)
+- [Saving 2 Hours a Day on Repeat Questions](https://taameer.ai/articles/repeat-front-desk-questions)
+
+## Company & Contact
+- [About Taameer AI](https://taameer.ai/about): Principles, founder Mohd Zaid (@zaidbuilds), and engineering stack.
+- [Privacy Policy](https://taameer.ai/privacy): Data handling, Calendly, WhatsApp and client-owned infrastructure guarantees.
+- [Terms of Service](https://taameer.ai/terms): Quotes, payments, ownership, care plans and liability in plain language.
+- [Contact](https://taameer.ai/contact): Book a free audit call, WhatsApp, email or a 4-field form. Replies within 4 working hours.
+- [WhatsApp Contact](https://taameer.ai/whatsapp): Direct WhatsApp audit link.
+- Email: collab.zaidbuilds@gmail.com
+- Book free audit: https://calendly.com/collab-zaidbuilds/30min

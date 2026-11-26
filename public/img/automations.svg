@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-label="50+ automation workflows illustration">
+  <rect width="1200" height="750" fill="#F7F7F8"/>
+  <text x="80" y="130" fill="#FF4F00" font-family="Geist, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2">TAAMEER FLOW</text>
+  <text x="80" y="220" fill="#15171A" font-family="Geist, Arial, sans-serif" font-size="92" font-weight="800">50+ workflows</text>
+  <text x="80" y="280" fill="#5E636B" font-family="Geist, Arial, sans-serif" font-size="32" font-weight="600">Self-hosted n8n, running on their own</text>
+  <!-- node graph -->
+  <g transform="translate(80,360)" font-family="Geist, Arial, sans-serif">
+    <line x1="90" y1="70" x2="330" y2="70" stroke="#15171A" stroke-width="3"/>
+    <line x1="330" y1="70" x2="570" y2="30" stroke="#15171A" stroke-width="3"/>
+    <line x1="330" y1="70" x2="570" y2="150" stroke="#15171A" stroke-width="3"/>
+    <line x1="570" y1="30" x2="820" y2="70" stroke="#15171A" stroke-width="3"/>
+    <line x1="570" y1="150" x2="820" y2="70" stroke="#15171A" stroke-width="3"/>
+    <line x1="820" y1="70" x2="1030" y2="70" stroke="#15171A" stroke-width="3"/>
+    <g>
+      <rect x="20" y="40" width="140" height="60" fill="#FF4F00"/><text x="90" y="78" fill="#15171A" font-size="22" font-weight="700" text-anchor="middle">Trigger</text>
+      <rect x="260" y="40" width="140" height="60" fill="#fff" stroke="#15171A" stroke-width="3"/><text x="330" y="78" fill="#15171A" font-size="22" font-weight="700" text-anchor="middle">Fetch</text>
+      <rect x="500" y="0" width="140" height="60" fill="#fff" stroke="#15171A" stroke-width="3"/><text x="570" y="38" fill="#15171A" font-size="22" font-weight="700" text-anchor="middle">Logic</text>
+      <rect x="500" y="120" width="140" height="60" fill="#fff" stroke="#15171A" stroke-width="3"/><text x="570" y="158" fill="#15171A" font-size="22" font-weight="700" text-anchor="middle">Update</text>
+      <rect x="750" y="40" width="140" height="60" fill="#fff" stroke="#15171A" stroke-width="3"/><text x="820" y="78" fill="#15171A" font-size="22" font-weight="700" text-anchor="middle">Notify</text>
+      <rect x="960" y="40" width="140" height="60" fill="#15171A"/><text x="1030" y="78" fill="#F7F7F8" font-size="22" font-weight="700" text-anchor="middle">Log</text>
+    </g>
+  </g>
+</svg>
