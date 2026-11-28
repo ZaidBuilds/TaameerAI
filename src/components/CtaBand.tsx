@@ -1,20 +1,23 @@
-import { site } from "@/config/site";
-import WhatsAppButton from "./WhatsAppButton";
+import { site, whatsappLink } from "@/config/site";
+import PillButton from "./ui/PillButton";
 
 /** Repeats the primary CTA and WhatsApp path at section breaks. */
 export default function CtaBand({ line }: { line: string }) {
+  const wa = whatsappLink();
   return (
-    <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-      <div className="flex flex-wrap items-center justify-between gap-6 border-y border-ink py-6">
-        <p className="text-xl font-semibold tracking-tight md:text-2xl">{line}</p>
+    <div className="mx-auto max-w-[1400px] px-5 py-6 md:px-8">
+      <div
+        data-reveal
+        className="flex flex-wrap items-center justify-between gap-6 rounded-[24px] bg-surface px-6 py-7 md:px-10"
+      >
+        <p className="max-w-[28ch] text-xl font-semibold tracking-tight md:text-2xl">{line}</p>
         <div className="flex flex-wrap gap-3">
-          <WhatsAppButton label="WhatsApp" />
-          <a
-            href="#book"
-            className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5 active:translate-y-0"
-          >
+          <PillButton href={wa ?? "/whatsapp"} tone="ghost">
+            WhatsApp
+          </PillButton>
+          <PillButton href={site.bookHref} tone="dark">
             {site.cta}
-          </a>
+          </PillButton>
         </div>
       </div>
     </div>

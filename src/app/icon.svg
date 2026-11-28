@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Taameer AI"><rect width="48" height="48" fill="#FF4F00"/><g transform="translate(7.2 7.7) scale(0.7)"><path d="M6 24H12V30H36V24H42V36H6Z" fill="#15171A"/><path d="M18.5 10.5L23 15L18.5 19.5L14 15Z" fill="#15171A"/><path d="M29.5 10.5L34 15L29.5 19.5L25 15Z" fill="#15171A"/></g></svg>
+<svg role="img" aria-label="Taameer Studio" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+    <rect width="64" height="64" rx="11.52" ry="11.52" fill="#FF4F00"/>
+    <g transform="translate(10.879999999999999 10.879999999999999) scale(0.88)">
+    <path d="M6 24.75H12V30.75H36V24.75H42V36.75H6Z" fill="#FFFFFF"/>
+    <path d="M18.5 11.25L23 15.75L18.5 20.25L14 15.75Z" fill="#FFFFFF"/>
+    <path d="M29.5 11.25L34 15.75L29.5 20.25L25 15.75Z" fill="#FFFFFF"/>
+  </g>
+  </svg>

@@ -3,42 +3,34 @@ import { site, whatsappDisplay, whatsappLink } from "@/config/site";
 import Nav from "./Nav";
 import Footer from "./Footer";
 import { WhatsAppIcon } from "./WhatsAppButton";
+import Lines from "./motion/Lines";
+import Eyebrow from "./ui/Eyebrow";
+import PillButton from "./ui/PillButton";
 
-/** Shared frame for every inner page: nav, main, footer, WhatsApp button. */
+/** Shared frame for every inner page: nav, main, footer, floating WhatsApp pill. */
 export default function PageShell({ children }: { children: React.ReactNode }) {
   const wa = whatsappLink();
   const num = whatsappDisplay();
   return (
     <>
       <Nav />
-      <main id="main" className="pt-16">
+      <main id="main" className="pt-[88px]">
         {children}
       </main>
       <Footer />
-      {wa ? (
-        <a
-          href={wa}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="fixed bottom-5 right-5 z-30 inline-flex min-h-12 items-center gap-2 border border-ink bg-sheet px-4 font-semibold shadow-[4px_4px_0_0_var(--ink)] transition-transform hover:-translate-y-0.5"
-        >
-          <WhatsAppIcon size={18} />
-          <span>{num ? `WhatsApp ${num}` : "WhatsApp us"}</span>
-        </a>
-      ) : (
-        <Link
-          href="/whatsapp"
-          className="fixed bottom-5 right-5 z-30 inline-flex min-h-12 items-center gap-2 border border-ink bg-sheet px-4 font-semibold shadow-[4px_4px_0_0_var(--ink)] transition-transform hover:-translate-y-0.5"
-        >
-          <WhatsAppIcon size={18} />
-          <span>WhatsApp us</span>
-        </Link>
-      )}
+      <a
+        href={wa ?? "/whatsapp"}
+        {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="group fixed bottom-5 right-5 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 font-medium text-white shadow-[0_12px_30px_-10px_rgba(11,12,14,0.5)] transition-[transform,background-color] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:bg-orange"
+      >
+        <WhatsAppIcon size={18} />
+        <span className="hidden sm:inline">{num ? `WhatsApp ${num}` : "WhatsApp us"}</span>
+      </a>
     </>
   );
 }
 
-/** Page title block with a small breadcrumb. */
+/** Page title block with a breadcrumb and a masked line reveal. */
 export function PageHeader({
   eyebrow,
   title,
@@ -50,25 +42,37 @@ export function PageHeader({
   intro?: string;
   crumbs?: { label: string; href: string }[];
 }) {
+  // Split the title into visual lines on sentence punctuation for the reveal.
+  const lines = title.split("\n").filter(Boolean);
+  const titleLines = lines.length > 1 ? lines : [title];
   return (
-    <header className="sheet-grid border-b border-rule">
-      <div className="mx-auto max-w-[1400px] px-5 pb-16 pt-14 md:px-8 md:pb-24 md:pt-20">
-        {crumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-8 text-sm text-graphite">
-            <ol className="flex flex-wrap gap-2">
-              <li><Link href="/" className="hover:text-ink">Home</Link></li>
-              {crumbs.map((c) => (
-                <li key={c.href} className="flex gap-2">
-                  <span aria-hidden>/</span>
-                  <Link href={c.href} className="hover:text-ink">{c.label}</Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
-        <p className="text-sm font-semibold text-orange">{eyebrow}</p>
-        <h1 className="display mt-4 max-w-[18ch] text-[clamp(2.5rem,6vw,5.5rem)]">{title}</h1>
-        {intro && <p className="mt-8 max-w-[60ch] text-lg text-graphite md:text-xl">{intro}</p>}
+    <header className="px-3 md:px-5">
+      <div className="relative isolate overflow-hidden rounded-[28px] bg-panel px-6 pb-14 pt-16 text-white md:rounded-[36px] md:px-12 md:pb-20 md:pt-24">
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[460px] w-[460px] rounded-full bg-orange/20 blur-[120px]" />
+        <div className="mx-auto max-w-[1400px]">
+          {crumbs.length > 0 && (
+            <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs uppercase tracking-[0.12em] text-white/40">
+              <ol className="flex flex-wrap gap-2">
+                <li><Link href="/" className="transition-colors hover:text-white">Home</Link></li>
+                {crumbs.map((c) => (
+                  <li key={c.href} className="flex gap-2">
+                    <span aria-hidden>/</span>
+                    <Link href={c.href} className="transition-colors hover:text-white">{c.label}</Link>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )}
+          <Eyebrow live className="text-white/70">{eyebrow}</Eyebrow>
+          <h1 className="display mt-6 max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)]">
+            <Lines lines={titleLines} delay={100} />
+          </h1>
+          {intro && (
+            <p data-reveal style={{ "--d": "400ms" } as React.CSSProperties} className="mt-8 max-w-[60ch] text-lg text-white/65 md:text-xl">
+              {intro}
+            </p>
+          )}
+        </div>
       </div>
     </header>
   );
@@ -83,28 +87,22 @@ export function PageCta({
   whatsappMessage?: string;
 }) {
   const wa = whatsappLink(whatsappMessage);
-  const num = whatsappDisplay();
   return (
-    <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
-      <div className="border border-ink bg-ink p-8 text-sheet md:p-12">
-        <h2 className="display max-w-[20ch] text-[clamp(2rem,4vw,3.5rem)]">{line}</h2>
-        <p className="mt-6 max-w-[52ch] text-lg opacity-80">
-          Free 30-minute call. A written audit after it. You keep the plan, even if you never hire us.
-        </p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <Link href={site.bookHref} className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5">
-            {site.cta}
-          </Link>
-          {wa ? (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center gap-2 border border-sheet px-6 font-semibold hover:bg-sheet hover:text-ink">
-              <WhatsAppIcon size={18} />
-              <span>Message on WhatsApp{num ? ` (${num})` : ""}</span>
-            </a>
-          ) : (
-            <a href={`mailto:${site.email}`} className="inline-flex min-h-12 items-center border border-sheet px-6 font-semibold hover:bg-sheet hover:text-ink">
-              {site.email}
-            </a>
-          )}
+    <section className="px-3 py-20 md:px-5">
+      <div className="relative isolate overflow-hidden rounded-[28px] bg-surface px-6 py-14 md:rounded-[36px] md:px-12 md:py-20">
+        <div className="mx-auto max-w-[1400px]">
+          <h2 className="display max-w-[20ch] text-[clamp(2rem,4.5vw,3.75rem)]">{line}</h2>
+          <p data-reveal className="mt-6 max-w-[52ch] text-lg text-graphite">
+            Free 30-minute call. A written audit after it. You keep the plan, even if you never hire us.
+          </p>
+          <div data-reveal className="mt-10 flex flex-wrap gap-3">
+            <PillButton href={site.bookHref} tone="dark">
+              {site.cta}
+            </PillButton>
+            <PillButton href={wa ?? "/whatsapp"} tone="ghost">
+              WhatsApp us
+            </PillButton>
+          </div>
         </div>
       </div>
     </section>

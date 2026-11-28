@@ -17,13 +17,13 @@ export function LogoMark({ size = 28, className = "" }: { size?: number; classNa
   );
 }
 
-export default function Logo({ className = "" }: { className?: string }) {
+export default function Logo({ className = "text-ink" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 text-ink ${className}`}>
+    <span className={`inline-flex items-center gap-2 ${className}`}>
       <LogoMark />
       <span className="text-lg font-bold tracking-tight">
         {site.shortName}
-        <span className="ml-1 font-semibold text-graphite">AI</span>
+        <span className="ml-1 font-medium opacity-50">Studio</span>
       </span>
     </span>
   );

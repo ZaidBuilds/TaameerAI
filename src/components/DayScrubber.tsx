@@ -15,6 +15,7 @@ export default function DayScrubber() {
   useEffect(() => {
     const ticks = Array.from(wrap.current!.querySelectorAll<HTMLElement>("[data-call]"));
     const paint = (now: number) => {
+      if (!timeEl.current || !caughtEl.current || !head.current) return;
       let caught = 0;
       ticks.forEach((el, i) => {
         const c = calls[i];
@@ -22,9 +23,9 @@ export default function DayScrubber() {
         el.dataset.state = !reached ? "future" : c.missed ? "caught" : "desk";
         if (reached && c.missed) caught++;
       });
-      timeEl.current!.textContent = clock(now);
-      caughtEl.current!.textContent = String(caught);
-      head.current!.style.left = `${pct(now)}%`;
+      timeEl.current.textContent = clock(now);
+      caughtEl.current.textContent = String(caught);
+      head.current.style.left = `${pct(now)}%`;
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -60,11 +61,11 @@ export default function DayScrubber() {
   }, []);
 
   return (
-    <section ref={wrap} aria-labelledby="day-title" className="flex min-h-[100dvh] flex-col justify-center border-y border-rule">
+    <section ref={wrap} aria-labelledby="day-title" className="flex min-h-[100dvh] flex-col justify-center">
       <div className="mx-auto w-full max-w-[1400px] px-5 md:px-8">
         <div className="grid gap-8 md:grid-cols-12">
           <h2 id="day-title" className="display text-[clamp(2.25rem,5vw,4.75rem)] md:col-span-7">
-            One clinic. One day. {missedTotal} calls nobody picked up.
+            One business. One day. {missedTotal} enquiries you&rsquo;d have missed.
           </h2>
           <dl className="grid grid-cols-2 gap-6 md:col-span-5 md:self-end">
             <div>
@@ -74,7 +75,7 @@ export default function DayScrubber() {
               </dd>
             </div>
             <div>
-              <dt className="text-sm text-graphite">Answered by Ray</dt>
+              <dt className="text-sm text-graphite">Caught by Taameer</dt>
               <dd className="display text-[clamp(3rem,7vw,6.5rem)] tabular-nums text-orange">
                 <span ref={caughtEl}>0</span>
                 <span className="text-graphite">/{missedTotal}</span>
@@ -83,7 +84,7 @@ export default function DayScrubber() {
           </dl>
         </div>
 
-        <div className="relative mt-16 h-28" role="img" aria-label={`Timeline of ${calls.length} calls from 08:00 to 23:00. ${missedTotal} would be missed by the front desk; Ray answers all of them.`}>
+        <div className="relative mt-16 h-28" role="img" aria-label={`Timeline of ${calls.length} enquiries from 08:00 to 23:00. ${missedTotal} would be missed while you are busy or closed; Taameer catches all of them.`}>
           <div className="absolute inset-x-0 top-1/2 h-px bg-ink" />
           {calls.map((c) => (
             <span
@@ -109,8 +110,8 @@ export default function DayScrubber() {
         </div>
 
         <p className="mt-16 flex flex-wrap gap-x-8 gap-y-2 text-sm text-graphite">
-          <span><span className="mr-2 inline-block h-3 w-[3px] bg-ink align-middle" />Front desk answered</span>
-          <span><span className="mr-2 inline-block h-3 w-[3px] bg-orange align-middle" />Desk closed, busy or at lunch. Ray answered.</span>
+          <span><span className="mr-2 inline-block h-3 w-[3px] bg-ink align-middle" />You answered in time</span>
+          <span><span className="mr-2 inline-block h-3 w-[3px] bg-orange align-middle" />Busy, closed or after hours. Taameer caught it.</span>
           <span>Example day, illustrative.</span>
         </p>
       </div>

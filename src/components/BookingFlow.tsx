@@ -7,14 +7,14 @@ import { site } from "@/config/site";
 const pains = ["Website not bringing leads", "Answering calls", "Replying to leads", "Data entry between tools", "Customer support questions", "Something else"];
 const sizes = ["Just me", "2 to 10", "11 to 50", "50+"];
 
-const base = "hide_gdpr_banner=1&background_color=f7f7f8&text_color=15171a&primary_color=ff4f00";
+const base = "hide_gdpr_banner=1&background_color=ffffff&text_color=0b0c0e&primary_color=ff4f00";
 
 function Chip({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="min-h-12 border border-ink px-4 text-left font-semibold transition-colors hover:bg-orange hover:text-[#15171a] focus-visible:bg-orange focus-visible:text-[#15171a] active:translate-y-px"
+      className="min-h-14 rounded-[16px] bg-surface px-5 text-left font-medium transition-[background-color,color,transform] duration-300 ease-[var(--ease-out)] hover:bg-ink hover:text-white focus-visible:bg-orange focus-visible:text-white active:scale-[0.98]"
     >
       {label}
     </button>
@@ -49,9 +49,9 @@ export default function BookingFlow() {
   const src = `${site.calendly}?${base}${embed}${note ? `&a1=${encodeURIComponent(note)}` : ""}`;
 
   return (
-    <div className={`flex flex-col bg-sheet outline outline-1 outline-ink ${step === 3 ? "min-h-[640px]" : ""}`}>
-      <div className="flex items-center justify-between border-b border-rule px-6 py-4 text-sm">
-        <span className="font-semibold">Step {step} of 3</span>
+    <div className={`flex flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_20px_60px_-30px_rgba(11,12,14,0.25)] ${step === 3 ? "min-h-[640px]" : ""}`}>
+      <div className="flex items-center justify-between px-6 pb-3 pt-5 text-sm md:px-8">
+        <span className="eyebrow text-graphite">Step {step} of 3</span>
         {step < 3 && (
           <button type="button" onClick={() => setSkipped(true)} className="text-graphite underline underline-offset-4 hover:text-ink">
             Skip to calendar
@@ -71,13 +71,13 @@ export default function BookingFlow() {
           </button>
         )}
       </div>
-      <div className="h-1 bg-rule" aria-hidden>
-        <div className="h-full bg-orange transition-[width] duration-500 ease-out" style={{ width: `${(step / 3) * 100}%` }} />
+      <div className="mx-6 h-1 overflow-hidden rounded-full bg-surface md:mx-8" aria-hidden>
+        <div className="h-full rounded-full bg-orange transition-[width] duration-700 ease-[var(--ease-out)]" style={{ width: `${(step / 3) * 100}%` }} />
       </div>
 
       {step === 1 && (
         <fieldset className="p-6 md:p-8">
-          <legend className="text-2xl font-semibold tracking-tight">What eats most of your team&apos;s time?</legend>
+          <legend className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">What eats most of your team&apos;s time?</legend>
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
             {pains.map((p) => (
               <Chip key={p} label={p} onClick={() => setPain(p)} />
@@ -88,7 +88,7 @@ export default function BookingFlow() {
 
       {step === 2 && (
         <fieldset className="p-6 md:p-8">
-          <legend className="text-2xl font-semibold tracking-tight">How big is your team?</legend>
+          <legend className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">How big is your team?</legend>
           <div className="mt-6 grid grid-cols-2 gap-2">
             {sizes.map((s) => (
               <Chip key={s} label={s} onClick={() => setSize(s)} />
@@ -101,12 +101,12 @@ export default function BookingFlow() {
       {step === 3 && (
         <div className="flex flex-1 flex-col">
           {note && (
-            <p role="status" className="border-b border-rule px-6 py-4">
+            <p role="status" className="mx-6 mt-4 rounded-[14px] bg-surface px-5 py-3 md:mx-8">
               Your audit will focus on <strong>{pain?.toLowerCase()}</strong>. Pick a time that works.
             </p>
           )}
-          <iframe src={src} title="Book a free AI consultation with Taameer AI on Calendly" className="min-h-[660px] w-full flex-1" />
-          <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="border-t border-rule px-6 py-4 text-sm text-graphite hover:text-ink">
+          <iframe src={src} title="Book a free AI consultation with Taameer Studio on Calendly" className="min-h-[660px] w-full flex-1" />
+          <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="border-t border-rule px-6 py-4 text-sm text-graphite transition-colors hover:text-orange md:px-8">
             Calendar not loading? Open it in a new tab.
           </a>
         </div>

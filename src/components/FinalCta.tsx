@@ -1,66 +1,80 @@
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { site, whatsappDisplay, whatsappLink } from "@/config/site";
 import BookingFlow from "./BookingFlow";
+import Lines from "./motion/Lines";
+import Eyebrow from "./ui/Eyebrow";
+import PillButton from "./ui/PillButton";
+import { WhatsAppIcon } from "./WhatsAppButton";
 
 const live = [
   { name: "gyannovaedu.com", href: "https://gyannovaedu.com" },
   { name: "icantake.in", href: "https://icantake.in" },
 ];
 
+const facts = [
+  ["Cost", "Free"],
+  ["Length", "30 min"],
+  ["You get", "Written plan"],
+];
+
 export default function FinalCta() {
-  const wa = whatsappLink("Hi Taameer AI, I'd like a free AI consultation.");
+  const wa = whatsappLink("Hi Taameer Studio, I'd like a free AI consultation.");
   const waNum = whatsappDisplay();
   return (
-    <section id="book" className="sheet-grid">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 md:grid-cols-12 md:px-8 md:py-32">
-        <div className="md:col-span-5">
-          <h2 className="display text-[clamp(2.5rem,6vw,5.75rem)]">
-            Free AI consultation<span className="text-orange">.</span>
-          </h2>
-          <p className="mt-8 max-w-[40ch] text-lg text-graphite">
-            30 minutes with Zaid, our founder and lead AI engineer. We find where AI saves you the most time and money.
-          </p>
+    <section id="book" className="px-3 py-3 md:px-5">
+      <div className="rounded-[28px] bg-surface px-3 py-16 md:rounded-[36px] md:px-5 md:py-24">
+        <div className="mx-auto grid max-w-[1400px] gap-10 px-3 md:px-7 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <Eyebrow live className="text-graphite">Free consultation</Eyebrow>
+            <h2 className="display mt-6 text-[clamp(2.75rem,5.6vw,5.25rem)]">
+              <Lines lines={["Free AI", <>consultation<span className="text-orange">.</span></>]} />
+            </h2>
+            <p data-reveal className="mt-6 max-w-[40ch] text-lg text-graphite">
+              30 minutes with Zaid, our founder and lead AI engineer. We find where AI saves you the most time and money.
+            </p>
 
-          <dl className="mt-10 grid grid-cols-3 border-t border-ink pt-6">
-            {[
-              ["Cost", "Free"],
-              ["Length", "30 min"],
-              ["You get", "Written plan"],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="text-sm text-graphite">{k}</dt>
-                <dd className="mt-1 text-xl font-semibold tracking-tight">{v}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-graphite">You keep the plan, even if you never hire us.</p>
-
-          <div className="mt-10 border-t border-rule pt-6">
-            <p className="text-sm text-graphite">Systems we built and run, live now:</p>
-            <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-1 font-semibold">
-              {live.map((l) => (
-                <li key={l.name}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="underline decoration-orange decoration-2 underline-offset-4">
-                    {l.name}
-                  </a>
-                </li>
+            <dl className="mt-10 grid grid-cols-3 gap-2.5">
+              {facts.map(([k, v], i) => (
+                <div key={k} data-reveal style={{ "--i": i } as React.CSSProperties} className="rounded-[20px] bg-white p-4 md:p-5">
+                  <dt className="eyebrow text-graphite">{k}</dt>
+                  <dd className="mt-3 text-lg font-semibold leading-tight tracking-tight md:text-xl">{v}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
+            <p data-reveal className="mt-4 text-graphite">You keep the plan, even if you never hire us.</p>
+
+            <div data-reveal className="mt-10">
+              <p className="eyebrow text-graphite">Systems we built and run, live now</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {live.map((l) => (
+                  <li key={l.name}>
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-2 rounded-full bg-white py-2 pl-4 pr-2 font-medium ring-1 ring-rule transition-[box-shadow] duration-300 hover:ring-ink"
+                    >
+                      {l.name}
+                      <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-surface transition-[transform,background-color,color] duration-300 ease-[var(--ease-out)] group-hover:rotate-45 group-hover:bg-orange group-hover:text-white">
+                        <ArrowUpRight size={13} weight="bold" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div data-reveal className="mt-10 flex flex-wrap items-center gap-3">
+              <p className="text-graphite">Prefer chat?</p>
+              <PillButton href={wa ?? `mailto:${site.email}`} tone="dark" icon={<WhatsAppIcon size={16} />}>
+                {wa ? `WhatsApp${waNum ? ` ${waNum}` : ""}` : site.email}
+              </PillButton>
+            </div>
           </div>
 
-          <p className="mt-10 text-graphite">
-            {wa ? "Prefer chat? " : "Prefer email? "}
-            <a
-              href={wa ?? `mailto:${site.email}?subject=${encodeURIComponent("Free AI consultation")}`}
-              {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4"
-            >
-              {wa ? `Message us on WhatsApp${waNum ? ` (${waNum})` : ""}` : site.email}
-            </a>
-          </p>
-        </div>
-
-        <div className="md:col-span-7">
-          <BookingFlow />
+          <div data-reveal="scale" className="lg:col-span-7">
+            <BookingFlow />
+          </div>
         </div>
       </div>
     </section>

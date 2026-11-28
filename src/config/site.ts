@@ -1,6 +1,6 @@
 // Single source of truth. Rename the brand here only.
 export const site = {
-  name: "Taameer AI",
+  name: "Taameer Studio",
   shortName: "Taameer",
   domain: "taameer.ai",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://taameer.ai",
@@ -9,7 +9,7 @@ export const site = {
   title: "Websites that bring customers. AI that handles them.",
   metaTitle: "Web & AI Studio in India | Websites, AI Agents & Automation",
   sub: "Taameer builds websites, AI agents and automations for growing businesses. We audit first, price upfront and keep it running after launch.",
-  nameStory: "Taameer means building. We build the websites and AI systems your business runs on.",
+  nameStory: "Taameer is a web and AI studio. We build the websites, AI agents and automations your business runs on.",
   usp: "One team builds your website, your AI agents and your automations: audited first, priced upfront, run after launch.",
   mission:
     "We help growing businesses win more customers and lose less time. We audit how they run, then build and run the websites and AI systems that do the work.",
@@ -56,7 +56,7 @@ export const site = {
 } as const;
 
 /** wa.me link with an optional prefilled message. Null when no number is set. */
-export function whatsappLink(text = "Hi Taameer AI, I'd like a free AI audit.") {
+export function whatsappLink(text = "Hi Taameer Studio, I'd like a free AI audit.") {
   if (!site.whatsapp) return null;
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 }

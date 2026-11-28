@@ -4,14 +4,14 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # taameer.ai is not registered yet. Switch this back once the domain is bought and connected in Netlify.
-  NEXT_PUBLIC_SITE_URL = "https://taameer-ai.netlify.app"
+  # taameer.ai is not registered yet; site lives at taameerstudio.netlify.app. Switch this back once the domain is bought and connected in Netlify.
+  NEXT_PUBLIC_SITE_URL = "https://taameerstudio.netlify.app"
   NEXT_PUBLIC_WHATSAPP_NUMBER = "919528386635"
 
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://calendly.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://api.fontshare.com; img-src 'self' data:; font-src 'self' https://cdn.fontshare.com; connect-src 'self'; frame-src https://calendly.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"

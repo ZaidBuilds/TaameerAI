@@ -1,49 +1,50 @@
 @import "tailwindcss";
 
-/* Taameer v2: Swiss construction sheet. See docs/ART_DIRECTION.md */
+/* Taameer v3: light page, dark panels, one orange. See docs/MOTION_REFERENCE.md */
 :root {
-  --sheet: #f7f7f8;
-  --ink: #15171a;
-  --graphite: #5e636b;
-  --rule: #d6d8dc;
+  --sheet: #ffffff;
+  --surface: #f3f3f1;
+  --ink: #0b0c0e;
+  --panel: #0b0c0e;
+  --graphite: #5b6068;
+  --rule: #e4e5e7;
   --orange: #ff4f00;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sheet: #121416;
-    --ink: #ecedef;
-    --graphite: #9aa0a8;
-    --rule: #2a2d31;
-  }
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 @theme inline {
   --color-sheet: var(--sheet);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
+  --color-panel: var(--panel);
   --color-graphite: var(--graphite);
   --color-rule: var(--rule);
   --color-orange: var(--orange);
-  --font-sans: var(--font-geist);
-  --radius-none: 0;
+  --font-sans: "General Sans", system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
   background: var(--sheet);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
 body {
-  font-family: var(--font-geist), system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.55;
-  font-feature-settings: "ss01", "tnum";
+  overflow-x: clip;
 }
 
 ::selection {
   background: var(--orange);
-  color: #15171a;
+  color: #fff;
 }
 
 :focus-visible {
@@ -51,21 +52,20 @@ body {
   outline-offset: 3px;
 }
 
-/* Visible 12-col drawing grid: structure, it aligns real content */
-.sheet-grid {
-  background-image: repeating-linear-gradient(
-    to right,
-    transparent 0,
-    transparent calc((100% - 11 * 1px) / 12),
-    var(--rule) calc((100% - 11 * 1px) / 12),
-    var(--rule) calc((100% - 11 * 1px) / 12 + 1px)
-  );
+/* Big headlines: tight and heavy */
+.display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
-.display {
-  font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
+/* Tiny mono labels */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 /* Lenis */
@@ -77,32 +77,173 @@ html.lenis body {
   scroll-behavior: auto !important;
 }
 
-/* Hero problem/fix swap */
-@keyframes swap-in {
-  from { transform: translateY(100%); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+/* ---------- Motion ---------- */
+
+/* Masked line reveal: <span class="line"><span>text</span></span> */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
-.swap-in {
-  animation: swap-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+.js .line > span {
+  display: block;
+  transform: translate3d(0, 105%, 0) rotate(1.5deg);
+  transform-origin: 0 100%;
+  transition: transform 1.1s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + var(--d, 0ms));
 }
-.swap-in-late {
-  animation: swap-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .swap-in, .swap-in-late { animation: none; }
+.js [data-in="true"] .line > span,
+.js .line[data-in="true"] > span {
+  transform: none;
 }
 
-/* Hero: active segment fills over one step */
-@keyframes hero-progress {
+/* Fade up: add data-reveal to any element */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.9s var(--ease-soft),
+    transform 0.9s var(--ease-soft);
+  transition-delay: calc(var(--i, 0) * 70ms + var(--d, 0ms));
+}
+.js [data-reveal="scale"] {
+  transform: translate3d(0, 24px, 0) scale(0.97);
+  transition-duration: 1.2s;
+}
+.js [data-reveal][data-in="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Underline that draws in */
+.js .draw {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease-out) 0.35s;
+}
+.js [data-in="true"] .draw,
+.js .draw[data-in="true"] {
+  transform: scaleX(1);
+}
+
+/* Infinite marquee: track holds content twice */
+@keyframes marquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--dur, 40s) linear infinite;
+}
+.marquee-track[data-dir="right"] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track[data-pause] {
+  animation-play-state: paused;
+}
+.marquee-fade {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Live dot */
+@keyframes ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+.ping {
+  animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Slow float for decorative bits */
+@keyframes float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(2deg); }
+}
+.float {
+  animation: float 7s ease-in-out infinite;
+}
+
+/* Rotator progress bar */
+@keyframes fill {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-.hero-progress {
+.fill {
   transform-origin: left;
-  animation-name: hero-progress;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
+  animation: fill var(--dur, 3s) linear both;
+}
+
+/* Scroll cue line */
+@keyframes cue {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(200%); }
+}
+.cue {
+  animation: cue 2.2s var(--ease-soft) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line > span,
+  [data-reveal],
+  .draw {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  .marquee-track,
+  .ping,
+  .float,
+  .fill,
+  .cue {
+    animation: none !important;
+  }
+}
+
+/* Hero feed: newest row drops in */
+@keyframes feed-in {
+  from { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.97); }
+}
+.feed-row {
+  animation: feed-in 0.6s var(--ease-pop) both;
+  transition: opacity 0.6s var(--ease-soft);
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-progress { animation: none; transform: none; }
+  .feed-row { animation: none; }
+}
+
+/* Subtle construction grid used by inner page headers and the final CTA */
+.sheet-grid {
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0,
+    transparent calc((100% - 11px) / 12),
+    var(--rule) calc((100% - 11px) / 12),
+    var(--rule) calc((100% - 11px) / 12 + 1px)
+  );
+}
+
+/* Footer wordmark: letters rise from a mask, one by one. Hover tints a letter orange. */
+.wm-l {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+.wm-l > span {
+  display: inline-block;
+  cursor: default;
+  transition:
+    transform 1.2s var(--ease-out) calc(var(--i, 0) * 70ms),
+    color 0.3s ease 0s;
+}
+.js .wm-l > span {
+  transform: translate3d(0, 105%, 0);
+}
+.js .wm[data-in="true"] .wm-l > span {
+  transform: none;
+}
+.wm-l:hover > span {
+  color: var(--orange);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .wm-l > span { transform: none; transition: color 0.3s ease; }
 }

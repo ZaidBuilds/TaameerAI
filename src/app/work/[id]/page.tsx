@@ -67,7 +67,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
             )}
             <WhatsAppButton
               label="Build something like this"
-              message={`Hi Taameer AI, I saw the ${item.name} case study and want a similar system.`}
+              message={`Hi Taameer Studio, I saw the ${item.name} case study and want a similar system.`}
             />
           </div>
         </div>
@@ -198,7 +198,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
 
       <PageCta
         line={`Need a system like ${item.name}?`}
-        whatsappMessage={`Hi Taameer AI, I want to scope a project similar to ${item.name}.`}
+        whatsappMessage={`Hi Taameer Studio, I want to scope a project similar to ${item.name}.`}
       />
     </PageShell>
   );

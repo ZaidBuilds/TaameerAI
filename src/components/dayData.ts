@@ -1,5 +1,5 @@
-// Example day at a mid-size dental clinic. Illustrative, not client data.
-// Minutes since 00:00. `missed` = desk was closed, busy, or at lunch.
+// Example day at a small business. Illustrative, not client data.
+// Minutes since 00:00. `missed` = you were closed, busy, or away.
 export const DAY_START = 8 * 60;
 export const DAY_END = 23 * 60;
 

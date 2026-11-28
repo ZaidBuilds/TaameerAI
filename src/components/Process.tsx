@@ -1,3 +1,10 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { afterIdle } from "@/lib/afterIdle";
+import Lines from "./motion/Lines";
+import Eyebrow from "./ui/Eyebrow";
+
 // A real sequence, so numerals carry meaning here.
 const steps = [
   { title: "Understand", when: "30 min, free", body: "A call about how your business runs, where time goes and what slips through." },
@@ -6,21 +13,76 @@ const steps = [
   { title: "Run and improve", when: "Monthly", body: "We monitor, fix and tune it, so it gets better every month." },
 ];
 
+/**
+ * Desktop: section pins and the cards slide sideways as you scroll down.
+ * Mobile and reduced motion: a plain vertical list.
+ */
 export default function Process() {
+  const wrap = useRef<HTMLElement>(null);
+  const track = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancelled = false;
+    let kill = () => {};
+    const cancelIdle = afterIdle(async () => {
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
+      if (cancelled || !wrap.current || !track.current) return;
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const el = track.current!;
+        const dist = () => Math.max(0, el.scrollWidth - el.clientWidth);
+        gsap.to(el, {
+          x: () => -dist(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: wrap.current,
+            start: "top top",
+            end: () => `+=${dist()}`,
+            pin: true,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+      kill = () => mm.revert();
+    });
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      kill();
+    };
+  }, []);
+
   return (
-    <section id="process" className="bg-ink py-24 text-sheet md:py-32">
-      <div className="mx-auto max-w-[1400px] px-5 md:px-8">
-        <h2 className="display max-w-[14ch] text-[clamp(2.25rem,5vw,4.75rem)]">Audit first. Then we build.</h2>
-        <ol className="mt-16 grid gap-12 md:grid-cols-4 md:gap-8">
+    <section ref={wrap} id="process" className="px-3 py-3 md:px-5">
+      <div className="flex min-h-[calc(100dvh-24px)] flex-col justify-center overflow-hidden rounded-[28px] bg-panel py-20 text-white md:rounded-[36px]">
+        <div className="mx-auto w-full max-w-[1400px] px-6 md:px-12">
+          <Eyebrow className="text-white/50">How it works</Eyebrow>
+          <h2 className="display mt-6 text-[clamp(2.5rem,5vw,4.75rem)]">
+            <Lines lines={["Audit first.", <span key="b" className="text-white/40">Then we build.</span>]} />
+          </h2>
+        </div>
+
+        <ol
+          ref={track}
+          className="mx-auto mt-14 flex w-full max-w-[1400px] flex-col gap-3 px-6 md:px-12 lg:flex-row lg:gap-4"
+        >
           {steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="display block text-[clamp(4rem,8vw,7.5rem)] tabular-nums text-orange">{i + 1}</span>
-              <div className="mt-6 border-t border-sheet/25 pt-5">
-                <h3 className="flex items-baseline justify-between text-xl font-semibold">
-                  {s.title}
-                  <span className="text-sm font-normal text-sheet/60">{s.when}</span>
-                </h3>
-                <p className="mt-3 text-sheet/70">{s.body}</p>
+            <li
+              key={s.title}
+              data-reveal
+              style={{ "--i": i } as React.CSSProperties}
+              className="flex shrink-0 flex-col rounded-[24px] border border-white/10 bg-white/[0.04] p-7 lg:min-h-[400px] lg:w-[min(440px,38vw)]"
+            >
+              <div className="flex items-start justify-between">
+                <span className="display text-[clamp(4.5rem,8vw,8rem)] tabular-nums text-orange">{i + 1}</span>
+                <span className="eyebrow mt-3 rounded-full border border-white/15 px-3 py-1.5 text-white/60">{s.when}</span>
+              </div>
+              <div className="mt-auto pt-10">
+                <h3 className="text-2xl font-semibold tracking-tight">{s.title}</h3>
+                <p className="mt-3 max-w-[36ch] text-white/65">{s.body}</p>
               </div>
             </li>
           ))}

@@ -5,7 +5,7 @@ import { pillarsWithProducts } from "@/config/products";
 import { serviceDetails } from "@/config/services";
 
 export const metadata: Metadata = {
-  title: "Services: Websites, AI Agents & Automation | Taameer AI",
+  title: "Services: Websites, AI Agents & Automation | Taameer Studio",
   description:
     "Websites and landing pages, AI voice receptionists, WhatsApp agents, n8n workflow automation, custom AI agents and AI web apps for growing businesses in India and abroad.",
   alternates: { canonical: "/services" },

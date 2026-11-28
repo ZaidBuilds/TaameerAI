@@ -101,7 +101,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
         </aside>
       </article>
 
-      <PageCta whatsappMessage={`Hi Taameer AI, I read "${article.issue}" and want to check this leak in my business.`} />
+      <PageCta whatsappMessage={`Hi Taameer Studio, I read "${article.issue}" and want to check this leak in my business.`} />
     </PageShell>
   );
 }

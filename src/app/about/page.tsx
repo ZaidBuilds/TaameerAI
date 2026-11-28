@@ -6,7 +6,7 @@ import { site } from "@/config/site";
 export const metadata: Metadata = {
   title: `About | ${site.name}`,
   description:
-    "Taameer AI is an AI engineering agency founded by Mohd Zaid in Meerut, India. We audit how a business runs before writing a line of automation.",
+    "Taameer Studio is an AI engineering agency founded by Mohd Zaid in Meerut, India. We audit how a business runs before writing a line of automation.",
   alternates: { canonical: "/about" },
 };
 
@@ -60,9 +60,9 @@ export default function AboutPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="About Taameer AI"
+        eyebrow="About Taameer Studio"
         title="Audit first. Then build what pays."
-        intro="Taameer (تعمیر) means construction. We build practical AI voice receptionists, WhatsApp agents, n8n workflows and full-stack web apps that take repetitive work off small teams."
+        intro="Taameer is a web and AI studio. We build practical websites, AI voice receptionists, WhatsApp agents, n8n workflows and full-stack web apps that take repetitive work off small teams."
         crumbs={[{ label: "About", href: "/about" }]}
       />
 
@@ -85,7 +85,7 @@ export default function AboutPage() {
             <p className="text-sm font-semibold text-orange">Founder</p>
             <h2 className="display mt-3 text-[clamp(2rem,4vw,3.5rem)]">You work directly with the builder.</h2>
             <p className="mt-6 text-graphite">
-              Taameer AI is led by {site.founder} ({site.founderHandle}) from Meerut, Uttar Pradesh, India. We work with clinics, coaching institutes and growing service businesses across India, the Gulf, the UK and globally.
+              Taameer Studio is led by {site.founder} ({site.founderHandle}) from Meerut, Uttar Pradesh, India. We work with clinics, coaching institutes and growing service businesses across India, the Gulf, the UK and globally.
             </p>
             <div className="mt-8 border-t border-rule pt-6">
               <p className="text-sm font-semibold">Founder links ({site.founderHandle})</p>

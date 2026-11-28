@@ -3,14 +3,19 @@
 import { useState } from "react";
 import Link from "next/link";
 import { cases } from "@/config/cases";
+import Lines from "./motion/Lines";
+import Eyebrow from "./ui/Eyebrow";
 
 export default function Work() {
   const [active, setActive] = useState(cases[0].id);
   const c = cases.find((x) => x.id === active)!;
 
   return (
-    <section id="work" className="mx-auto max-w-[1400px] px-5 py-24 md:px-8 md:py-32">
-      <h2 className="display max-w-[18ch] text-[clamp(2.25rem,5vw,4.75rem)]">How we solved it</h2>
+    <section id="work" className="mx-auto max-w-[1400px] px-5 py-24 md:px-8 md:py-36">
+      <Eyebrow className="text-graphite">Selected work</Eyebrow>
+      <h2 className="display mt-6 max-w-[18ch] text-[clamp(2.5rem,5vw,4.75rem)]">
+        <Lines lines={["How we", "solved it."]} />
+      </h2>
 
       <div className="mt-14 grid gap-10 md:grid-cols-12">
         {/* Case picker */}
@@ -29,7 +34,7 @@ export default function Work() {
             e.preventDefault();
             setActive(cases[next].id);
             document.getElementById(`tab-${cases[next].id}`)?.focus();
-          }} className="flex gap-2 overflow-x-auto md:col-span-4 md:flex-col md:gap-0 md:border-t md:border-ink">
+          }} className="flex gap-2 overflow-x-auto md:col-span-4 md:flex-col md:gap-2">
           {cases.map((x) => {
             const on = x.id === active;
             return (
@@ -41,30 +46,27 @@ export default function Work() {
                 aria-controls={`panel-${x.id}`}
                 tabIndex={on ? 0 : -1}
                 onClick={() => setActive(x.id)}
-                className={`shrink-0 border px-4 py-3 text-left transition-colors md:border-0 md:border-b md:border-rule md:px-0 md:py-6 ${
-                  on ? "border-ink bg-ink text-sheet md:bg-transparent md:text-ink" : "border-rule text-graphite hover:text-ink"
+                className={`shrink-0 rounded-[18px] px-5 py-4 text-left transition-colors duration-300 md:rounded-[20px] md:py-5 ${
+                  on ? "bg-panel text-white" : "bg-surface text-graphite hover:text-ink"
                 }`}
               >
-                <span className="block text-xl font-semibold tracking-tight md:text-3xl">
-                  {x.name}
-                  {on && <span className="hidden text-orange md:inline">.</span>}
-                </span>
-                <span className="mt-1 block text-sm">{x.kind}</span>
+                <span className="block text-xl font-semibold tracking-tight md:text-2xl">{x.name}</span>
+                <span className={`mt-1 block text-sm ${on ? "text-white/60" : ""}`}>{x.kind}</span>
               </button>
             );
           })}
         </div>
 
         {/* Case detail */}
-        <div role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} className="md:col-span-8">
-          <p className="text-sm text-graphite">{c.sector}</p>
+        <div role="tabpanel" id={`panel-${c.id}`} aria-labelledby={`tab-${c.id}`} className="rounded-[24px] bg-surface p-6 md:col-span-8 md:p-10">
+          <p className="eyebrow text-graphite">{c.sector}</p>
           <dl className="mt-6 grid gap-8 sm:grid-cols-3">
             {[
               ["The problem", c.problem],
               ["What the audit found", c.found],
               ["What we built", c.built],
             ].map(([k, v]) => (
-              <div key={k} className="border-t border-ink pt-4">
+              <div key={k} className="border-t border-rule pt-4">
                 <dt className="font-semibold">{k}</dt>
                 <dd className="mt-2 text-graphite">{v}</dd>
               </div>

@@ -7,12 +7,12 @@ import WhatsAppRedirect from "./WhatsAppRedirect";
 
 export const metadata: Metadata = {
   title: `WhatsApp | ${site.name}`,
-  description: "Message Taameer AI directly on WhatsApp to book your free 30-minute AI audit.",
+  description: "Message Taameer Studio directly on WhatsApp to book your free 30-minute AI audit.",
   alternates: { canonical: "/whatsapp" },
 };
 
 export default function WhatsAppPage() {
-  const wa = whatsappLink("Hi Taameer AI, I'd like a free AI audit.");
+  const wa = whatsappLink("Hi Taameer Studio, I'd like a free AI audit.");
   const num = whatsappDisplay();
 
   return (
@@ -20,7 +20,7 @@ export default function WhatsAppPage() {
       {wa && <WhatsAppRedirect href={wa} />}
       <PageHeader
         eyebrow="Direct chat"
-        title={wa ? "Opening WhatsApp." : "Message Taameer AI."}
+        title={wa ? "Opening WhatsApp." : "Message Taameer Studio."}
         intro={
           wa
             ? "If WhatsApp does not open automatically, tap the button below to message Zaid directly."

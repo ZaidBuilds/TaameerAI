@@ -1,144 +1,96 @@
-"use client";
+import { site, whatsappLink } from "@/config/site";
+import Lines from "./motion/Lines";
+import WordRotator from "./motion/WordRotator";
+import Eyebrow from "./ui/Eyebrow";
+import PillButton from "./ui/PillButton";
+import HeroFeed from "./HeroFeed";
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import { Pause, Play } from "@phosphor-icons/react";
-import { site } from "@/config/site";
-import { heroPairs } from "@/config/heroPairs";
-import WhatsAppButton from "./WhatsAppButton";
-import heroImg from "../../public/img/clinic-night.webp";
+const rotating = ["handles them.", "answers calls.", "books them.", "follows up."] as const;
 
-const STEP_MS = 3200;
-
-/**
- * Headline = problem, then fix. Loops forever. WCAG 2.2.2: visible pause
- * button, pauses while keyboard focus is inside or the tab is hidden, and
- * starts paused under prefers-reduced-motion.
- */
+/** Dark rounded panel on the white page. Headline lines rise on load. */
 export default function Hero() {
-  const [i, setI] = useState(0);
-  const [userPaused, setUserPaused] = useState(false);
-  const [focusPaused, setFocusPaused] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  // Content paints immediately (fast LCP). Only later swaps animate.
-  const [moved, setMoved] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setUserPaused(true);
-    const onVis = () => setHidden(document.visibilityState === "hidden");
-    document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
-  }, []);
-
-  const paused = userPaused || focusPaused || hidden;
-
-  useEffect(() => {
-    if (paused) return;
-    const t = setTimeout(() => {
-      setMoved(true);
-      setI((n) => (n + 1) % heroPairs.length);
-    }, STEP_MS);
-    return () => clearTimeout(t);
-  }, [i, paused]);
-
-  const pair = heroPairs[i];
-
+  const wa = whatsappLink();
   return (
-    <section
-      id="top"
-      onFocus={(e) => {
-        // Keyboard focus only; mouse clicks on the bars keep the loop running.
-        if ((e.target as HTMLElement).matches(":focus-visible")) setFocusPaused(true);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusPaused(false);
-      }}
-      className="sheet-grid mx-auto grid min-h-[100dvh] max-w-[1400px] grid-cols-1 gap-y-10 px-5 pb-12 pt-24 md:grid-cols-12 md:px-8"
-    >
-      <div className="flex flex-col justify-end md:col-span-7 md:pr-10">
-        <p className="text-sm font-semibold text-orange">{site.category} · India</p>
-        <h1 className="display mt-5 text-[clamp(2.5rem,5.6vw,5.75rem)]">
-          <span className="block">Websites that bring customers.</span>
-          <span className="block text-graphite">
-            AI that handles them<span className="text-orange">.</span>
-          </span>
-        </h1>
+    <section id="top" className="px-3 pt-[88px] md:px-5">
+      <div
+        data-reveal="scale"
+        className="relative isolate overflow-hidden rounded-[28px] bg-panel text-white md:rounded-[36px]"
+      >
+        {/* Soft orange glow + faint grid. Decorative. */}
+        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-40 -z-10 h-[520px] w-[520px] rounded-full bg-orange/25 blur-[120px]" />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+            backgroundSize: "72px 72px",
+            maskImage: "radial-gradient(ellipse at 30% 40%, #000 20%, transparent 75%)",
+          }}
+        />
 
-        <p aria-hidden className="mt-8 flex flex-wrap items-baseline gap-x-3 text-[clamp(1.25rem,2.2vw,1.875rem)] font-semibold leading-tight">
-          <span className="block overflow-hidden pb-[0.08em]">
-            <span key={`p${i}`} className={`${moved ? "swap-in" : ""} block text-graphite`}>{pair.problem}</span>
-          </span>
-          <span className="block overflow-hidden pb-[0.08em]">
-            <span key={`f${i}`} className={`${moved ? "swap-in-late" : ""} block`}>
-              {pair.fix}
-              <span className="text-orange">.</span>
-            </span>
-          </span>
-        </p>
+        <div className="mx-auto grid max-w-[1400px] gap-12 px-6 pb-10 pt-14 md:px-12 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-14">
+          <div className="lg:col-span-7">
+            <div data-reveal style={{ "--d": "200ms" } as React.CSSProperties}>
+              <Eyebrow live className="text-white/70">
+                {site.category} · Working worldwide
+              </Eyebrow>
+            </div>
 
-        <div className="mt-4 flex items-center">
-          <div className="flex gap-1.5" role="group" aria-label="Show a problem and its fix">
-            {heroPairs.map((p, n) => (
-              <button
-                key={p.problem}
-                type="button"
-                onClick={() => {
-                  setMoved(true);
-                  setI(n);
-                }}
-                aria-label={`${p.problem} ${p.fix}`}
-                aria-pressed={n === i}
-                className="group flex h-6 w-12 items-center"
-              >
-                <span className="relative block h-1 w-full overflow-hidden bg-rule group-hover:bg-graphite">
-                  {n === i && (
-                    <span
-                      key={`bar${i}`}
-                      className="hero-progress absolute inset-0 bg-orange"
-                      style={{ animationDuration: `${STEP_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
-                    />
-                  )}
-                </span>
-              </button>
-            ))}
+            <h1 className="display mt-8 text-[clamp(2.75rem,6.4vw,6rem)]">
+              <Lines
+                delay={250}
+                lines={[
+                  "Websites that",
+                  "bring customers.",
+                  <>
+                    AI that <WordRotator words={rotating} className="text-orange" />
+                  </>,
+                ]}
+              />
+            </h1>
+
+            <p
+              data-reveal
+              style={{ "--d": "650ms" } as React.CSSProperties}
+              className="mt-8 max-w-[46ch] text-lg leading-relaxed text-white/65"
+            >
+              {site.sub}
+            </p>
+
+            <div
+              data-reveal
+              style={{ "--d": "780ms" } as React.CSSProperties}
+              className="mt-10 flex flex-wrap items-center gap-3"
+            >
+              <PillButton href={site.bookHref} tone="light">
+                {site.cta}
+              </PillButton>
+              <PillButton href={wa ?? "/whatsapp"} tone="ghost-dark">
+                Chat on WhatsApp
+              </PillButton>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setUserPaused((v) => !v)}
-            aria-label={userPaused ? "Play headline rotation" : "Pause headline rotation"}
-            className="ml-3 flex h-8 w-8 items-center justify-center text-graphite transition-colors hover:text-ink"
+
+          <div
+            data-reveal
+            style={{ "--d": "900ms" } as React.CSSProperties}
+            className="lg:col-span-5 lg:self-end"
           >
-            {userPaused ? <Play size={16} weight="fill" aria-hidden /> : <Pause size={16} weight="fill" aria-hidden />}
-          </button>
+            <HeroFeed />
+          </div>
         </div>
 
-        <p className="mt-6 max-w-[48ch] text-lg text-graphite md:text-xl">{site.sub}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="#book"
-            className="inline-flex min-h-13 items-center bg-orange px-7 text-base font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5 active:translate-y-0"
-          >
-            {site.cta}
-          </a>
-          <WhatsAppButton label="WhatsApp audit" className="min-h-13" />
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between border-t border-white/10 px-6 py-5 md:px-12">
+          <p className="eyebrow text-white/40">Audit first · Fixed price · We run it after launch</p>
+          <p className="eyebrow hidden items-center gap-3 text-white/40 sm:inline-flex">
+            Scroll
+            <span aria-hidden className="relative block h-px w-12 overflow-hidden bg-white/15">
+              <span className="cue absolute inset-y-0 left-0 w-1/2 bg-white/70" />
+            </span>
+          </p>
         </div>
       </div>
-
-      <figure className="relative overflow-hidden md:col-span-5 md:self-end">
-        <Image
-         
-          src={heroImg}
-          alt="An empty reception desk at night, desk phone and mobile waiting on the counter, an orange chair beside it."
-          priority
-          placeholder="blur"
-          sizes="(min-width: 768px) 40vw, 100vw"
-          className="h-auto w-full object-cover"
-        />
-        <figcaption className="mt-3 flex flex-col gap-0.5 text-sm sm:flex-row sm:items-baseline sm:gap-2">
-          <span className="font-semibold">The fix:</span>
-          <span key={`s${i}`} className={`${moved ? "swap-in" : ""} text-graphite`}>{pair.system}</span>
-        </figcaption>
-      </figure>
     </section>
   );
 }

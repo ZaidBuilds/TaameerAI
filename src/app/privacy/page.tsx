@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Privacy Policy | ${site.name}`,
-  description: "How Taameer AI handles consultation bookings, WhatsApp inquiries and client system data.",
+  description: "How Taameer Studio handles consultation bookings, WhatsApp inquiries and client system data.",
   alternates: { canonical: "/privacy" },
 };
 

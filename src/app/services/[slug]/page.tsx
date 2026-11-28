@@ -109,13 +109,13 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             </Link>
             <WhatsAppButton
               label={`Ask about ${product.name}`}
-              message={`Hi Taameer AI, I want to learn more about ${product.name}.`}
+              message={`Hi Taameer Studio, I want to learn more about ${product.name}.`}
             />
           </div>
         </div>
       </section>
 
-      {/* Today vs With Taameer AI pain table */}
+      {/* Today vs With Taameer Studio pain table */}
       <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
         <h2 className="display max-w-[18ch] text-[clamp(2rem,4vw,3.5rem)]">Before and after</h2>
         <div className="mt-10 overflow-x-auto border border-ink">
@@ -307,7 +307,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       <PageCta
         line={`Want ${product.name} scoped for your team?`}
-        whatsappMessage={`Hi Taameer AI, I'd like a free audit for ${product.name}.`}
+        whatsappMessage={`Hi Taameer Studio, I'd like a free audit for ${product.name}.`}
       />
     </PageShell>
   );
