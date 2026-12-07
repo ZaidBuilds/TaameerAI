@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site, whatsappLink } from "@/config/site";
-import Logo from "./Logo";
-import { WhatsAppIcon } from "./WhatsAppButton";
-import PillButton from "./ui/PillButton";
-import MobileMenu from "./MobileMenu";
+import Logo from "@/components/layout/Logo";
+import { WhatsAppIcon } from "@/components/interactive/WhatsAppButton";
+import PillButton from "@/components/ui/PillButton";
+import MobileMenu from "@/components/layout/MobileMenu";
 
 /** Transparent at the top. After 40px it shrinks into a floating pill. */
 export default function Nav() {

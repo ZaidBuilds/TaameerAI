@@ -1,5 +1,5 @@
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 const faqs = [
   {

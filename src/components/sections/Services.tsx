@@ -2,9 +2,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { pillarsWithProducts } from "@/config/products";
 import { whatsappLink } from "@/config/site";
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
-import PillButton from "./ui/PillButton";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
+import PillButton from "@/components/ui/PillButton";
 
 const words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const numberWord = (n: number) => words[n] ?? String(n);

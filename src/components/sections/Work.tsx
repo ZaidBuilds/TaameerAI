@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { cases } from "@/config/cases";
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function Work() {
   const [active, setActive] = useState(cases[0].id);

@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { afterIdle } from "@/lib/afterIdle";
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 // A real sequence, so numerals carry meaning here.
 const steps = [

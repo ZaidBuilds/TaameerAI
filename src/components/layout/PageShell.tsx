@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { site, whatsappDisplay, whatsappLink } from "@/config/site";
-import Nav from "./Nav";
-import Footer from "./Footer";
-import { WhatsAppIcon } from "./WhatsAppButton";
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
-import PillButton from "./ui/PillButton";
+import Nav from "@/components/layout/Nav";
+import Footer from "@/components/layout/Footer";
+import { WhatsAppIcon } from "@/components/interactive/WhatsAppButton";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
+import PillButton from "@/components/ui/PillButton";
 
 /** Shared frame for every inner page: nav, main, footer, floating WhatsApp pill. */
 export default function PageShell({ children }: { children: React.ReactNode }) {

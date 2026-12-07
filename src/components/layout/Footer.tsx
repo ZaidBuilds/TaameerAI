@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { site, whatsappLink, whatsappDisplay } from "@/config/site";
 import { pillarsWithProducts } from "@/config/products";
-import Logo from "./Logo";
-import PillButton from "./ui/PillButton";
+import Logo from "@/components/layout/Logo";
+import PillButton from "@/components/ui/PillButton";
 
 const company = [
   { label: "All services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "For clinics", href: "/industries/clinics" },
+  { label: "Leak Check", href: "/leak-check" },
   { label: "Case studies", href: "/work" },
   { label: "Pricing", href: "/#pricing" },
   { label: "Articles", href: "/articles" },

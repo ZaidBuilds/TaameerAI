@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageShell, { PageHeader } from "@/components/PageShell";
-import { WhatsAppIcon } from "@/components/WhatsAppButton";
+import PageShell, { PageHeader } from "@/components/layout/PageShell";
+import { WhatsAppIcon } from "@/components/interactive/WhatsAppButton";
 import { site, whatsappLink } from "@/config/site";
 
 export const metadata: Metadata = {

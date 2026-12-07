@@ -1,17 +1,17 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import ProofStrip from "@/components/ProofStrip";
-import DayScrubber from "@/components/DayScrubber";
-import Problems from "@/components/Problems";
-import Services from "@/components/Services";
-import Process from "@/components/Process";
-import Work from "@/components/Work";
-import Pricing from "@/components/Pricing";
-import Faq from "@/components/Faq";
-import FinalCta from "@/components/FinalCta";
-import Footer from "@/components/Footer";
-import CtaBand from "@/components/CtaBand";
-import StickyCta from "@/components/StickyCta";
+import Nav from "@/components/layout/Nav";
+import Hero from "@/components/sections/Hero";
+import ProofStrip from "@/components/sections/ProofStrip";
+import DayScrubber from "@/components/sections/DayScrubber";
+import Problems from "@/components/sections/Problems";
+import Services from "@/components/sections/Services";
+import Process from "@/components/sections/Process";
+import Work from "@/components/sections/Work";
+import Pricing from "@/components/sections/Pricing";
+import Faq from "@/components/sections/Faq";
+import FinalCta from "@/components/sections/FinalCta";
+import Footer from "@/components/layout/Footer";
+import CtaBand from "@/components/sections/CtaBand";
+import StickyCta from "@/components/layout/StickyCta";
 
 export default function Home() {
   return (

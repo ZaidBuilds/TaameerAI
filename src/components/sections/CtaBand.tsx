@@ -1,5 +1,5 @@
 import { site, whatsappLink } from "@/config/site";
-import PillButton from "./ui/PillButton";
+import PillButton from "@/components/ui/PillButton";
 
 /** Repeats the primary CTA and WhatsApp path at section breaks. */
 export default function CtaBand({ line }: { line: string }) {

@@ -1,9 +1,9 @@
 import { site, whatsappLink } from "@/config/site";
-import Lines from "./motion/Lines";
-import WordRotator from "./motion/WordRotator";
-import Eyebrow from "./ui/Eyebrow";
-import PillButton from "./ui/PillButton";
-import HeroFeed from "./HeroFeed";
+import Lines from "@/components/motion/Lines";
+import WordRotator from "@/components/motion/WordRotator";
+import Eyebrow from "@/components/ui/Eyebrow";
+import PillButton from "@/components/ui/PillButton";
+import HeroFeed from "@/components/sections/HeroFeed";
 
 const rotating = ["handles them.", "answers calls.", "books them.", "follows up."] as const;
 

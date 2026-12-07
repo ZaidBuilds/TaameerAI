@@ -3,7 +3,7 @@ export const site = {
   name: "Taameer Studio",
   shortName: "Taameer",
   domain: "taameer.ai",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://taameer.ai",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://taameerstudio.netlify.app",
   category: "Web & AI studio",
   tagline: "We build what runs your business.",
   title: "Websites that bring customers. AI that handles them.",
@@ -18,7 +18,10 @@ export const site = {
   calendly: "https://calendly.com/collab-zaidbuilds/30min",
   description:
     "Taameer is a web & AI studio in India. We build websites, AI voice and WhatsApp agents, workflow automations and AI web apps for growing businesses.",
-  responseTime: "within 4 working hours",
+  responseTime: "within 5 minutes",
+  capacityNote: "4 new client builds per month",
+  guarantee:
+    "14-day conditional go-live guarantee: if your system is not live and booking test slots within 14 days of kickoff, we waive your first month's care fee (requires script and access approval within 48 hours).",
   founder: "Mohd Zaid",
   founderHandle: "@zaidbuilds",
   email: "collab.zaidbuilds@gmail.com",
@@ -28,15 +31,14 @@ export const site = {
   // Phone number that reaches the Ray demo agent, international format without "+".
   // Empty = the Clinics page offers a WhatsApp-requested demo instead of "Call Ray now".
   rayDemoPhone: (process.env.NEXT_PUBLIC_RAY_DEMO_NUMBER ?? "").replace(/\D/g, ""),
+  // Only accounts that exist. Instagram is the one live brand channel (checked 2026-12-03).
+  // @taameer.ai, YouTube @taameer.ai, Facebook and LinkedIn company pages were never created.
   socials: [
-    { label: "Instagram", href: "https://www.instagram.com/taameer.ai/" },
-    { label: "YouTube", href: "https://www.youtube.com/@taameer.ai" },
-    { label: "Facebook", href: "https://www.facebook.com/taameer.ai" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/company/taameer-ai/" },
+    { label: "Instagram", href: "https://www.instagram.com/taameerstudio/" },
   ],
+  // instagram.com/zaidbuilds belongs to someone else, so it is not linked.
   founderSocials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/zaidbuilds" },
-    { label: "Instagram", href: "https://www.instagram.com/zaidbuilds/" },
     { label: "X", href: "https://x.com/ZaidBuildsai" },
     { label: "YouTube", href: "https://www.youtube.com/@zaidbuilds" },
     { label: "GitHub", href: "https://github.com/ZaidBuilds" },

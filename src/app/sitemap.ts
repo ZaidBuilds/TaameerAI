@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const core: MetadataRoute.Sitemap = [
     { url: base, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/services`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/leak-check`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/work`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/articles`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },

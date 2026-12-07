@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageShell, { PageCta, PageHeader } from "@/components/PageShell";
+import PageShell, { PageCta, PageHeader } from "@/components/layout/PageShell";
 import { articles } from "@/config/articles";
 import { site } from "@/config/site";
 

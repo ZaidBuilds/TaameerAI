@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageShell, { PageCta, PageHeader } from "@/components/PageShell";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import PageShell, { PageCta, PageHeader } from "@/components/layout/PageShell";
+import WhatsAppButton from "@/components/interactive/WhatsAppButton";
 import { cases } from "@/config/cases";
 import { products } from "@/config/products";
 import { site } from "@/config/site";

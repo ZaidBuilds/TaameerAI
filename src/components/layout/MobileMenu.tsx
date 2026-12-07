@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site, whatsappDisplay, whatsappLink } from "@/config/site";
-import PillButton from "./ui/PillButton";
+import PillButton from "@/components/ui/PillButton";
 
 /** Full-screen dark sheet. Links rise in one by one. Esc closes it. */
 export default function MobileMenu() {

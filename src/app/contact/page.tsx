@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageShell, { PageHeader } from "@/components/PageShell";
-import BookingFlow from "@/components/BookingFlow";
-import ContactForm from "@/components/ContactForm";
-import { WhatsAppIcon } from "@/components/WhatsAppButton";
+import PageShell, { PageHeader } from "@/components/layout/PageShell";
+import BookingFlow from "@/components/interactive/BookingFlow";
+import ContactForm from "@/components/interactive/ContactForm";
+import { WhatsAppIcon } from "@/components/interactive/WhatsAppButton";
 import { site, whatsappDisplay, whatsappLink } from "@/config/site";
 
 export const metadata: Metadata = {

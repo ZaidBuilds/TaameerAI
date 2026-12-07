@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { Plus } from "@phosphor-icons/react";
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 const problems = [
   {

@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { products } from "@/config/products";
 import { serviceDetails } from "@/config/services";
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
-import PillButton from "./ui/PillButton";
-import { whatsappLink } from "@/config/site";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
+import PillButton from "@/components/ui/PillButton";
+import { site, whatsappLink } from "@/config/site";
 
 /** Home pricing overview: each service's three bundles start here, details on the page. */
 export default function Pricing() {
@@ -60,6 +60,18 @@ export default function Pricing() {
           <p className="text-sm font-semibold text-orange">Step 3 · Optional</p>
           <p className="mt-2 text-lg font-semibold">Care plan</p>
           <p className="mt-1 text-white/65">We run, monitor and improve it. Cancel any month.</p>
+        </div>
+      </div>
+
+      <div className="mt-3 rounded-[20px] border border-rule bg-sheet p-6 md:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p className="text-sm font-semibold text-orange">{site.capacityNote}</p>
+            <p className="mt-1 max-w-[78ch] text-sm text-graphite">{site.guarantee}</p>
+          </div>
+          <Link href="/leak-check" className="text-sm font-semibold underline underline-offset-4 hover:text-orange">
+            Calculate your monthly leak →
+          </Link>
         </div>
       </div>
 

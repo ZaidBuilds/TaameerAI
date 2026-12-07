@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PageShell, { PageHeader } from "@/components/PageShell";
+import PageShell, { PageHeader } from "@/components/layout/PageShell";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {

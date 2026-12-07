@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageShell, { PageHeader, PageCta } from "@/components/PageShell";
+import PageShell, { PageHeader, PageCta } from "@/components/layout/PageShell";
 import { pillarsWithProducts } from "@/config/products";
 import { serviceDetails } from "@/config/services";
 

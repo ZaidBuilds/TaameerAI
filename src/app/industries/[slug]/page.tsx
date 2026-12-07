@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PageShell, { PageCta, PageHeader } from "@/components/PageShell";
-import MissedCallCalculator from "@/components/MissedCallCalculator";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import PageShell, { PageCta, PageHeader } from "@/components/layout/PageShell";
+import MissedCallCalculator from "@/components/interactive/MissedCallCalculator";
+import WhatsAppButton from "@/components/interactive/WhatsAppButton";
 import { cases } from "@/config/cases";
 import { liveIndustries } from "@/config/industries";
 import { products } from "@/config/products";
@@ -110,7 +110,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <section id="packages" className="border-t border-rule">
           <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
             <h2 className={h2}>Three ways to start</h2>
-            <p className="mt-4 max-w-[56ch] text-graphite">Fixed price in writing after the free audit. Call minutes and WhatsApp fees billed at cost.</p>
+            <p className="mt-4 max-w-[64ch] text-graphite">
+              Fixed price in writing after the free audit. Call minutes and WhatsApp fees billed at cost. We take 4 builds/month with a 14-day conditional go-live guarantee (month 1 care waived if late when onboarding approvals arrive within 48h).
+            </p>
             <ul className="mt-10 grid gap-px border border-ink bg-ink md:grid-cols-3">
               {ind.packages.map((pk) => (
                 <li key={pk.name} className={`flex flex-col p-6 md:p-8 ${pk.featured ? "bg-orange text-[#15171a]" : "bg-sheet"}`}>
@@ -135,6 +137,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 </li>
               ))}
             </ul>
+            <p className="mt-4 text-sm text-graphite">
+              <strong>{site.capacityNote}.</strong> {site.guarantee}
+            </p>
           </div>
         </section>
       )}

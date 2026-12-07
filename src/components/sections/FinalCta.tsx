@@ -1,10 +1,10 @@
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { site, whatsappDisplay, whatsappLink } from "@/config/site";
-import BookingFlow from "./BookingFlow";
-import Lines from "./motion/Lines";
-import Eyebrow from "./ui/Eyebrow";
-import PillButton from "./ui/PillButton";
-import { WhatsAppIcon } from "./WhatsAppButton";
+import BookingFlow from "@/components/interactive/BookingFlow";
+import Lines from "@/components/motion/Lines";
+import Eyebrow from "@/components/ui/Eyebrow";
+import PillButton from "@/components/ui/PillButton";
+import { WhatsAppIcon } from "@/components/interactive/WhatsAppButton";
 
 const live = [
   { name: "gyannovaedu.com", href: "https://gyannovaedu.com" },

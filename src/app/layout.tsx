@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
 import { site } from "@/config/site";
-import SmoothScroll from "@/components/SmoothScroll";
+import SmoothScroll from "@/components/layout/SmoothScroll";
 import RevealObserver from "@/components/motion/RevealObserver";
 import ScrollProgress from "@/components/motion/ScrollProgress";
 import "./globals.css";

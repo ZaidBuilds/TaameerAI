@@ -35,6 +35,14 @@ export default function ContactForm() {
         <input className={field} type="tel" name="phone" autoComplete="tel" inputMode="tel" required />
       </label>
       <label className="block font-semibold">
+        When do you want to fix this?
+        <select className={field} name="timeline" defaultValue="This week">
+          <option value="This week">This week</option>
+          <option value="Next 1-3 months">Next 1–3 months</option>
+          <option value="Exploring">Just exploring</option>
+        </select>
+      </label>
+      <label className="block font-semibold">
         What&apos;s slowing your business down?
         <textarea className={`${field} min-h-32`} name="message" rows={4} required />
       </label>
@@ -43,7 +51,7 @@ export default function ContactForm() {
         type="submit"
         className="inline-flex min-h-13 items-center justify-center bg-orange px-7 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5 active:translate-y-0"
       >
-        Send. We reply within 4 working hours.
+        Send. We reply within 5 minutes.
       </button>
       <p className="text-sm text-graphite">
         We only use these details to reply and prepare your audit. See our <a href="/privacy" className="underline underline-offset-4">privacy policy</a>.

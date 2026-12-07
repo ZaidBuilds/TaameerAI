@@ -1,5 +1,5 @@
 import { products } from "@/config/products";
-import Marquee from "./motion/Marquee";
+import Marquee from "@/components/motion/Marquee";
 
 // Real marks from Simple Icons (CC0), self-hosted in /public/logos, tinted with CSS masks.
 const logos = [
