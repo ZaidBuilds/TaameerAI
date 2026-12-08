@@ -12,12 +12,9 @@ export default function Hero() {
   const wa = whatsappLink();
   return (
     <section id="top" className="px-3 pt-[88px] md:px-5">
-      <div
-        data-reveal="scale"
-        className="relative isolate overflow-hidden rounded-[28px] bg-panel text-white md:rounded-[36px]"
-      >
+      <div className="relative isolate overflow-hidden rounded-[28px] bg-panel text-white md:rounded-[36px]">
         {/* Soft orange glow + faint grid. Decorative. */}
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-40 -z-10 h-[520px] w-[520px] rounded-full bg-orange/25 blur-[120px]" />
+        <div aria-hidden className="glow-orange pointer-events-none absolute -bottom-[300px] -right-[300px] -z-10 h-[800px] w-[800px]" />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
@@ -29,17 +26,18 @@ export default function Hero() {
           }}
         />
 
-        <div className="mx-auto grid max-w-[1400px] gap-12 px-6 pb-10 pt-14 md:px-12 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-14">
+        {/* grid-cols-1 caps the mobile column at the panel width; without it the feed's nowrap text widens it. */}
+        <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-6 pb-10 pt-14 md:px-12 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-14">
           <div className="lg:col-span-7">
-            <div data-reveal style={{ "--d": "200ms" } as React.CSSProperties}>
+            <div className="intro" style={{ "--d": "100ms" } as React.CSSProperties}>
               <Eyebrow live className="text-white/70">
                 {site.category} · Working worldwide
               </Eyebrow>
             </div>
 
-            <h1 className="display mt-8 text-[clamp(2.75rem,6.4vw,6rem)]">
+            <h1 className="intro-lines display mt-8 text-[clamp(2.75rem,6.4vw,6rem)]">
               <Lines
-                delay={250}
+                delay={150}
                 lines={[
                   "Websites that",
                   "bring customers.",
@@ -51,17 +49,15 @@ export default function Hero() {
             </h1>
 
             <p
-              data-reveal
-              style={{ "--d": "650ms" } as React.CSSProperties}
-              className="mt-8 max-w-[46ch] text-lg leading-relaxed text-white/65"
+              style={{ "--d": "350ms" } as React.CSSProperties}
+              className="intro mt-8 max-w-[46ch] text-lg leading-relaxed text-white/65"
             >
               {site.sub}
             </p>
 
             <div
-              data-reveal
-              style={{ "--d": "780ms" } as React.CSSProperties}
-              className="mt-10 flex flex-wrap items-center gap-3"
+              style={{ "--d": "450ms" } as React.CSSProperties}
+              className="intro mt-10 flex flex-wrap items-center gap-3"
             >
               <PillButton href={site.bookHref} tone="light">
                 {site.cta}
@@ -73,9 +69,8 @@ export default function Hero() {
           </div>
 
           <div
-            data-reveal
-            style={{ "--d": "900ms" } as React.CSSProperties}
-            className="lg:col-span-5 lg:self-end"
+            style={{ "--d": "550ms" } as React.CSSProperties}
+            className="intro lg:col-span-5 lg:self-end"
           >
             <HeroFeed />
           </div>

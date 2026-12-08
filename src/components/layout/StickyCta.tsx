@@ -39,7 +39,7 @@ export default function StickyCta() {
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       }`}
     >
-      <div className="mx-auto flex max-w-[640px] items-center justify-between gap-3 rounded-full bg-panel/95 py-2 pl-6 pr-2 text-white shadow-[0_12px_40px_-12px_rgba(11,12,14,0.5)] ring-1 ring-white/10 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-[640px] items-center justify-between gap-3 rounded-full bg-panel py-2 pl-6 pr-2 text-white shadow-[0_12px_40px_-12px_rgba(11,12,14,0.5)] ring-1 ring-white/10">
         <p className="hidden text-sm text-white/70 sm:block">Free audit. You keep the plan.</p>
         <div className="flex w-full items-center gap-2 sm:w-auto">
           {wa && (

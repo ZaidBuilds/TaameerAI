@@ -16,19 +16,30 @@ export default function Nav() {
   const wa = whatsappLink();
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 40);
-    on();
+    // One read per frame at most; React skips the render when the value is unchanged.
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      setScrolled(window.scrollY > 40);
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(read);
+    };
+    read();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", on);
+    };
   }, []);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-5">
       <nav
         aria-label="Main"
-        className={`mx-auto flex h-16 items-center justify-between gap-6 rounded-full pl-5 pr-2 transition-[max-width,background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-out)] ${
+        className={`mx-auto flex h-16 items-center justify-between gap-6 rounded-full pl-5 pr-2 transition-[max-width,background-color,box-shadow] duration-500 ease-[var(--ease-out)] ${
           scrolled
-            ? "max-w-[1100px] bg-white/80 shadow-[0_8px_30px_-12px_rgba(11,12,14,0.18)] ring-1 ring-black/5 backdrop-blur-xl"
+            ? "max-w-[1100px] bg-white/95 shadow-[0_8px_30px_-12px_rgba(11,12,14,0.18)] ring-1 ring-black/5 lg:bg-white/80 lg:backdrop-blur-xl"
             : "max-w-[1400px] bg-transparent"
         }`}
       >
@@ -63,7 +74,8 @@ export default function Nav() {
           >
             <WhatsAppIcon size={18} />
           </a>
-          <PillButton href={site.bookHref} className="hidden min-h-11 sm:inline-flex">
+          {/* max-sm:hidden, not `hidden sm:inline-flex`: PillButton's base inline-flex beats a plain `hidden`. */}
+          <PillButton href={site.bookHref} className="min-h-11 max-sm:hidden">
             {site.ctaShort}
           </PillButton>
           <MobileMenu />

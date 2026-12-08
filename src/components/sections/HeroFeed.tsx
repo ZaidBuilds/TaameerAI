@@ -41,7 +41,7 @@ export default function HeroFeed() {
     <div
       role="img"
       aria-label="Example: a Taameer system answering calls, replying on WhatsApp and updating the CRM overnight."
-      className="rounded-[22px] border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm"
+      className="rounded-[22px] border border-white/10 bg-white/[0.04] p-4"
     >
       <div className="flex items-center justify-between px-2 pb-3">
         <p className="eyebrow inline-flex items-center gap-2 text-white/60">

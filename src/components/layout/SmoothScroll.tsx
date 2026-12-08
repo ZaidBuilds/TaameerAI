@@ -4,12 +4,13 @@ import { useEffect } from "react";
 import { afterIdle } from "@/lib/afterIdle";
 
 /**
- * Lenis synced to GSAP's ticker. Off under reduced motion.
- * The libraries load only after the page is idle, so they never block first paint.
+ * Lenis synced to GSAP's ticker. Off under reduced motion and on touch screens,
+ * where Lenis does not smooth touch scrolling anyway and would only add a
+ * per-frame loop. The libraries load only after the page is idle.
  */
 export default function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
 
     let cancelled = false;
     let cleanup = () => {};

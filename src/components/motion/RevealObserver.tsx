@@ -39,10 +39,24 @@ export default function RevealObserver() {
 
     watch();
     // Content added later (tabs, client lists) gets picked up too.
-    const mo = new MutationObserver(watch);
+    // Batched to one scan per frame, and only when added nodes could need it.
+    let raf = 0;
+    const mo = new MutationObserver((records) => {
+      if (raf) return;
+      const relevant = records.some((r) =>
+        Array.from(r.addedNodes).some(
+          (n) => n instanceof Element && (n.matches(SELECTOR) || n.querySelector(SELECTOR) !== null),
+        ),
+      );
+      if (relevant) raf = requestAnimationFrame(() => {
+        raf = 0;
+        watch();
+      });
+    });
     mo.observe(document.body, { childList: true, subtree: true });
 
     return () => {
+      cancelAnimationFrame(raf);
       io.disconnect();
       mo.disconnect();
     };

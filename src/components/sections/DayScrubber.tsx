@@ -14,18 +14,24 @@ export default function DayScrubber() {
 
   useEffect(() => {
     const ticks = Array.from(wrap.current!.querySelectorAll<HTMLElement>("[data-call]"));
+    // Only touch the DOM when a value changes, and move the head with transform,
+    // so scrubbing never forces layout on each scroll frame.
+    let lastClock = "";
+    let lastCaught = -1;
     const paint = (now: number) => {
       if (!timeEl.current || !caughtEl.current || !head.current) return;
       let caught = 0;
       ticks.forEach((el, i) => {
         const c = calls[i];
         const reached = c.t <= now;
-        el.dataset.state = !reached ? "future" : c.missed ? "caught" : "desk";
+        const state = !reached ? "future" : c.missed ? "caught" : "desk";
+        if (el.dataset.state !== state) el.dataset.state = state;
         if (reached && c.missed) caught++;
       });
-      timeEl.current.textContent = clock(now);
-      caughtEl.current.textContent = String(caught);
-      head.current.style.left = `${pct(now)}%`;
+      const t = clock(now);
+      if (t !== lastClock) timeEl.current.textContent = lastClock = t;
+      if (caught !== lastCaught) caughtEl.current.textContent = String((lastCaught = caught));
+      head.current.style.setProperty("--p", String(pct(now)));
     };
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -42,15 +48,19 @@ export default function DayScrubber() {
       const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([import("gsap"), import("gsap/ScrollTrigger")]);
       if (cancelled || !wrap.current) return;
       gsap.registerPlugin(ScrollTrigger);
-      const st = ScrollTrigger.create({
-        trigger: wrap.current,
-        start: "top top",
-        end: "+=180%",
-        pin: true,
-        scrub: true,
-        onUpdate: (self) => paint(DAY_START + self.progress * (DAY_END - DAY_START)),
+      // Phones resize the viewport as the address bar hides; don't recalc pins for that.
+      ScrollTrigger.config({ ignoreMobileResize: true });
+      const onUpdate = (self: { progress: number }) => paint(DAY_START + self.progress * (DAY_END - DAY_START));
+      const mm = gsap.matchMedia();
+      // Desktop: pin the section and scrub the day.
+      mm.add("(min-width: 768px)", () => {
+        ScrollTrigger.create({ trigger: wrap.current, start: "top top", end: "+=180%", pin: true, scrub: true, onUpdate });
       });
-      kill = () => st.kill();
+      // Phones: no pin (pinning fights touch scrolling). The day plays as the section passes.
+      mm.add("(max-width: 767px)", () => {
+        ScrollTrigger.create({ trigger: wrap.current, start: "top 75%", end: "bottom 85%", scrub: true, onUpdate });
+      });
+      kill = () => mm.revert();
     });
 
     return () => {
@@ -84,7 +94,7 @@ export default function DayScrubber() {
           </dl>
         </div>
 
-        <div className="relative mt-16 h-28" role="img" aria-label={`Timeline of ${calls.length} enquiries from 08:00 to 23:00. ${missedTotal} would be missed while you are busy or closed; Taameer catches all of them.`}>
+        <div className="@container relative mt-16 h-28" role="img" aria-label={`Timeline of ${calls.length} enquiries from 08:00 to 23:00. ${missedTotal} would be missed while you are busy or closed; Taameer catches all of them.`}>
           <div className="absolute inset-x-0 top-1/2 h-px bg-ink" />
           {calls.map((c) => (
             <span
@@ -92,10 +102,15 @@ export default function DayScrubber() {
               data-call
               data-state="future"
               style={{ left: `${pct(c.t)}%` }}
-              className="absolute top-1/2 h-12 w-[3px] -translate-x-1/2 -translate-y-1/2 transition-[background-color,height] duration-200 data-[state=caught]:h-20 data-[state=caught]:bg-orange data-[state=desk]:bg-ink data-[state=future]:bg-rule"
+              className="absolute top-1/2 h-20 w-[3px] -translate-x-1/2 -translate-y-1/2 scale-y-60 transition-[background-color,scale] duration-200 data-[state=caught]:scale-y-100 data-[state=caught]:bg-orange data-[state=desk]:bg-ink data-[state=future]:bg-rule"
             />
           ))}
-          <div ref={head} className="absolute inset-y-0 w-px bg-orange" style={{ left: "0%" }} />
+          {/* 1cqw = 1% of the timeline's width, so --p (0–100) maps straight onto it. */}
+          <div
+            ref={head}
+            className="absolute inset-y-0 left-0 w-px bg-orange will-change-transform"
+            style={{ transform: "translate3d(calc(var(--p, 0) * 1cqw), 0, 0)" }}
+          />
           {hours.map((h) => (
             <span
               key={h}

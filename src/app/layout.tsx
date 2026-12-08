@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/config/site";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import RevealObserver from "@/components/motion/RevealObserver";
@@ -7,6 +8,19 @@ import ScrollProgress from "@/components/motion/ScrollProgress";
 import "./globals.css";
 
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+
+// Self-hosted so no third-party stylesheet blocks first paint. Files from Fontshare (ITF Free Font License).
+const sans = localFont({
+  src: [
+    { path: "./fonts/GeneralSans-400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/GeneralSans-500.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/GeneralSans-600.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/GeneralSans-700.woff2", weight: "700", style: "normal" },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -23,13 +37,21 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mono.variable} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Marks JS as on, so reveal animations only hide content when they can run. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" />
+        {/*
+          1. Marks JS as on, so reveal animations only hide content when they can run.
+          2. Netlify injects an HTML comment (plus a newline) into <head> on the live deploy.
+             React can't match those nodes, throws #418 and re-renders the whole page on the
+             client, which costs a full extra render on every load. Strip them before hydration.
+             React itself never renders comments or whitespace text into <head>.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "document.documentElement.classList.add('js');for(var n=document.head.firstChild,x;n;n=x){x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.nodeValue.trim()))n.remove()}",
+          }}
+        />
       </head>
       <body className="bg-sheet text-ink">
         <a

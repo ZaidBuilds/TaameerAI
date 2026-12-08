@@ -48,7 +48,7 @@ export function PageHeader({
   return (
     <header className="px-3 md:px-5">
       <div className="relative isolate overflow-hidden rounded-[28px] bg-panel px-6 pb-14 pt-16 text-white md:rounded-[36px] md:px-12 md:pb-20 md:pt-24">
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[460px] w-[460px] rounded-full bg-orange/20 blur-[120px]" />
+        <div aria-hidden className="glow-orange pointer-events-none absolute -bottom-[280px] -right-[260px] -z-10 h-[720px] w-[720px] opacity-80" />
         <div className="mx-auto max-w-[1400px]">
           {crumbs.length > 0 && (
             <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs uppercase tracking-[0.12em] text-white/40">
@@ -64,11 +64,11 @@ export function PageHeader({
             </nav>
           )}
           <Eyebrow live className="text-white/70">{eyebrow}</Eyebrow>
-          <h1 className="display mt-6 max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)]">
+          <h1 className="intro-lines display mt-6 max-w-[20ch] text-[clamp(2.5rem,6vw,5.5rem)]">
             <Lines lines={titleLines} delay={100} />
           </h1>
           {intro && (
-            <p data-reveal style={{ "--d": "400ms" } as React.CSSProperties} className="mt-8 max-w-[60ch] text-lg text-white/65 md:text-xl">
+            <p style={{ "--d": "300ms" } as React.CSSProperties} className="intro mt-8 max-w-[60ch] text-lg text-white/65 md:text-xl">
               {intro}
             </p>
           )}
