@@ -43,13 +43,13 @@ export default function ContactForm() {
         </select>
       </label>
       <label className="block font-semibold">
-        What&apos;s slowing your business down?
+        What&apos;s slowing the agency down?
         <textarea className={`${field} min-h-32`} name="message" rows={4} required />
       </label>
 
       <button
         type="submit"
-        className="inline-flex min-h-13 items-center justify-center bg-orange px-7 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+        className="inline-flex min-h-13 items-center justify-center bg-orange px-7 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5 active:translate-y-0"
       >
         Send. We reply within 5 minutes.
       </button>

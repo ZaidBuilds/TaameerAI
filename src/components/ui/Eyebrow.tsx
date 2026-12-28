@@ -1,4 +1,4 @@
-/** Tiny mono label with an orange dot. `live` adds a pulsing ring. */
+/** Mono section label with a // prefix. `live` adds a pulsing mark. */
 export default function Eyebrow({
   children,
   live = false,
@@ -10,9 +10,14 @@ export default function Eyebrow({
 }) {
   return (
     <p className={`eyebrow inline-flex items-center gap-2.5 ${className}`}>
-      <span aria-hidden className="relative flex h-1.5 w-1.5">
-        {live && <span className="ping absolute inset-0 rounded-full bg-orange opacity-70" />}
-        <span className="relative h-1.5 w-1.5 rounded-full bg-orange" />
+      {live && (
+        <span aria-hidden className="relative flex h-1.5 w-1.5">
+          <span className="ping absolute inset-0 rounded-full bg-orange opacity-70" />
+          <span className="relative h-1.5 w-1.5 rounded-full bg-orange" />
+        </span>
+      )}
+      <span aria-hidden className="text-orange">
+        {"//"}
       </span>
       {children}
     </p>

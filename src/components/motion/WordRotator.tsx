@@ -35,7 +35,7 @@ export default function WordRotator({
 
   return (
     <span className={`relative inline-grid overflow-hidden pb-[0.08em] align-bottom ${className}`}>
-      <span className="sr-only">{words[0]}</span>
+      <span className="sr-only absolute">{words[0]}</span>
       {words.map((w, n) => {
         const state = n === i ? "on" : n === (i - 1 + words.length) % words.length ? "out" : "next";
         return (

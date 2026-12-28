@@ -1,7 +1,6 @@
-// Rotating line under the hero H1: a real problem, then the fix. Keep both short.
+// Kept for any surface that still reads rotating problem/fix pairs.
 export const heroPairs = [
-  { problem: "Site not bringing leads?", fix: "We build one that sells", system: "Website and landing pages, built to turn visitors into enquiries" },
-  { problem: "Missed calls?", fix: "AI answers them", system: "AI voice agent, answering 24/7" },
-  { problem: "Leads waiting?", fix: "AI replies first", system: "WhatsApp agent, replying in seconds" },
-  { problem: "Copy-paste work?", fix: "Automation does it", system: "n8n workflow, moving data between your tools" },
+  { problem: "Leads waiting in the inbox?", fix: "Intake scores them", system: "Lead intake and pre-call qualification" },
+  { problem: "Kickoff rebuilt by hand?", fix: "Onboarding opens it", system: "Client onboarding and workspace automation" },
+  { problem: "Friday spent on reports?", fix: "Reporting sends them", system: "Weekly client reporting and ops workflows" },
 ] as const;

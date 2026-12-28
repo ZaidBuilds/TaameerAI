@@ -8,21 +8,21 @@ import { site, whatsappDisplay, whatsappLink } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Contact | ${site.name}`,
-  description: `Book a free 30-minute audit call, message ${site.name} on WhatsApp or send a short form. We reply ${site.responseTime}.`,
+  description: `Book a 15-minute AI Ops Audit, message ${site.name} on WhatsApp or send a short form. We reply ${site.responseTime}.`,
   alternates: { canonical: "/contact" },
 };
 
 const next = [
   { n: "01", title: "We reply", body: `A real person replies ${site.responseTime}, on WhatsApp or email.` },
-  { n: "02", title: "30-minute call", body: "We look at how your business gets customers and where time leaks." },
-  { n: "03", title: "Written audit", body: "Within 24 hours: what to build first, a fixed price and a timeline. Yours to keep." },
+  { n: "02", title: "15-minute audit", body: "We look at intake, onboarding, and reporting, and name the system to build first." },
+  { n: "03", title: "Fixed scope", body: "Price, timeline, and the tools involved. Yours to keep, even if you never hire us." },
 ];
 
 export default function ContactPage() {
   const wa = whatsappLink();
   const num = whatsappDisplay();
   const ways = [
-    { label: "Book a call", detail: "Free 30-minute audit call", href: "#calendar", external: false },
+    { label: "Book the audit", detail: "15-minute AI Ops Audit", href: site.calendly, external: true },
     { label: "WhatsApp", detail: num ?? "Message us directly", href: wa ?? "/whatsapp", external: Boolean(wa) },
     { label: "Email", detail: site.email, href: `mailto:${site.email}`, external: false },
   ];
@@ -32,7 +32,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact"
         title="Tell us what's slowing you down."
-        intro={`Book a free call, message us on WhatsApp or send the form. We reply ${site.responseTime}, and your written audit follows within 24 hours.`}
+        intro={`Book a 15-minute AI Ops Audit, message us on WhatsApp or send the form. We reply ${site.responseTime}.`}
         crumbs={[{ label: "Contact", href: "/contact" }]}
       />
 
@@ -86,7 +86,7 @@ export default function ContactPage() {
             ))}
           </ol>
           <p className="mt-12 text-graphite">
-            Studio: {site.location}. Working with businesses across India, the Gulf and the UK.{" "}
+            Working with 5–30 person B2B agencies.{" "}
             <Link href="/privacy" className="underline underline-offset-4 hover:text-ink">How we handle your details</Link>.
           </p>
         </div>

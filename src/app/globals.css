@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
-/* Taameer v3: light page, dark panels, one orange. See docs/MOTION_REFERENCE.md */
+/* Pellworth: dark page, one green accent, display / body / mono. */
 :root {
-  --sheet: #ffffff;
-  --surface: #f3f3f1;
-  --ink: #0b0c0e;
-  --panel: #0b0c0e;
-  --graphite: #5b6068;
-  --rule: #e4e5e7;
-  --orange: #ff4f00;
+  --sheet: #0a0a0a;
+  --surface: #141414;
+  --ink: #f4f4f2;
+  --panel: #0a0a0a;
+  --graphite: #a3a3a3;
+  --rule: #2a2a2a;
+  --orange: #00ff88;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
@@ -24,8 +24,9 @@
   --color-graphite: var(--graphite);
   --color-rule: var(--rule);
   --color-orange: var(--orange);
-  --font-sans: "General Sans", system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-shoulders), "Big Shoulders Display", "Arial Narrow", sans-serif;
 }
 
 html {
@@ -40,11 +41,13 @@ body {
   font-size: 1.0625rem;
   line-height: 1.55;
   overflow-x: clip;
+  background: var(--sheet);
+  color: var(--ink);
 }
 
 ::selection {
   background: var(--orange);
-  color: #fff;
+  color: #0a0a0a;
 }
 
 :focus-visible {
@@ -52,19 +55,22 @@ body {
   outline-offset: 3px;
 }
 
-/* Big headlines: tight and heavy */
+/* Big headlines: condensed display face */
 .display {
-  font-weight: 600;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variation-settings: "opsz" 72;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  text-transform: uppercase;
 }
 
-/* Tiny mono labels */
+/* Tiny mono labels. The // prefix is added by Eyebrow. */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
@@ -79,7 +85,6 @@ html.lenis body {
 
 /* ---------- Motion ---------- */
 
-/* Masked line reveal: <span class="line"><span>text</span></span> */
 .line {
   display: block;
   overflow: hidden;
@@ -98,7 +103,6 @@ html.lenis body {
   transform: none;
 }
 
-/* Fade up: add data-reveal to any element */
 .js [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 18px, 0);
@@ -116,7 +120,6 @@ html.lenis body {
   transform: none;
 }
 
-/* Underline that draws in */
 .js .draw {
   transform: scaleX(0);
   transform-origin: left;
@@ -127,7 +130,6 @@ html.lenis body {
   transform: scaleX(1);
 }
 
-/* Infinite marquee: track holds content twice */
 @keyframes marquee {
   to { transform: translate3d(-50%, 0, 0); }
 }
@@ -146,7 +148,6 @@ html.lenis body {
   mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
 }
 
-/* Live dot */
 @keyframes ping {
   75%, 100% { transform: scale(2.2); opacity: 0; }
 }
@@ -154,7 +155,6 @@ html.lenis body {
   animation: ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* Slow float for decorative bits */
 @keyframes float {
   0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
   50% { transform: translate3d(0, -10px, 0) rotate(2deg); }
@@ -163,7 +163,6 @@ html.lenis body {
   animation: float 7s ease-in-out infinite;
 }
 
-/* Rotator progress bar */
 @keyframes fill {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -173,7 +172,6 @@ html.lenis body {
   animation: fill var(--dur, 3s) linear both;
 }
 
-/* Scroll cue line */
 @keyframes cue {
   from { transform: translateX(-100%); }
   to { transform: translateX(200%); }
@@ -199,7 +197,6 @@ html.lenis body {
   }
 }
 
-/* Hero feed: newest row drops in */
 @keyframes feed-in {
   from { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.97); }
 }
@@ -211,7 +208,6 @@ html.lenis body {
   .feed-row { animation: none; }
 }
 
-/* Subtle construction grid used by inner page headers and the final CTA */
 .sheet-grid {
   background-image: repeating-linear-gradient(
     to right,
@@ -222,7 +218,6 @@ html.lenis body {
   );
 }
 
-/* Footer wordmark: letters rise from a mask, one by one. Hover tints a letter orange. */
 .wm-l {
   display: inline-block;
   overflow: hidden;

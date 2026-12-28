@@ -4,22 +4,22 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Terms of Service | ${site.name}`,
-  description: "Plain-language terms for audits, projects, payments, ownership and care plans with Taameer.",
+  description: "Plain-language terms for audits, projects, payments, ownership and care plans with Pellworth.",
   alternates: { canonical: "/terms" },
 };
 
 const sections = [
   {
     title: "1. Who we are",
-    body: `${site.name} is a web and AI studio operated by ${site.founder} in ${site.location}. Questions about these terms: ${site.email}.`,
+    body: `${site.name} is a B2B AI Systems & Ops agency operated by ${site.founder}. Questions about these terms: ${site.email}.`,
   },
   {
-    title: "2. Free audit and quotes",
-    body: "The consultation and written audit are free and carry no obligation. Every project starts with a written fixed quote that lists scope, timeline and price. A quote is valid for 14 days.",
+    title: "2. Audit and quotes",
+    body: "The 15-minute AI Ops Audit is free and carries no obligation. Every project starts with a written fixed quote that lists scope, timeline and price. A quote is valid for 14 days. Builds are $1,500–$2,500 unless the quote says otherwise.",
   },
   {
     title: "3. Payments",
-    body: "Unless the quote says otherwise, 50% is paid before work starts and 50% at go-live. Monthly care plans are billed in advance. Prices exclude GST where it applies.",
+    body: "Unless the quote says otherwise, 50% is paid before work starts and 50% at delivery. Ongoing care is $400/mo, billed in advance. Prices are in USD.",
   },
   {
     title: "4. Third-party costs",
@@ -35,7 +35,7 @@ const sections = [
   },
   {
     title: "7. Support after launch",
-    body: "Every project includes 30 days of bug fixes after go-live. After that, a care plan covers monitoring, fixes and monthly reporting. Without a care plan, support is billed per request.",
+    body: "Every project includes 30 days of bug fixes after go-live. After that, care at $400/mo covers monitoring, fixes and adjustments. Without care, support is billed per request.",
   },
   {
     title: "8. Your responsibilities",

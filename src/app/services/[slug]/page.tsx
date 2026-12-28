@@ -47,12 +47,12 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
       name: site.name,
       url: site.url,
     },
-    areaServed: ["India", "United Arab Emirates", "Kuwait", "United Kingdom", "Global"],
+    areaServed: ["Global"],
     offers: {
       "@type": "Offer",
-      priceCurrency: "INR",
-      price: detail.tiers[0].setup.replace(/[^\d]/g, "") || "19999",
-      description: "Starting bundle price. Fixed quote provided after free audit.",
+      priceCurrency: "USD",
+      price: "1500",
+      description: "Fixed build $1,500–$2,500. 50% upfront. Ongoing care $400/mo.",
     },
   };
 
@@ -98,24 +98,26 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </dl>
         <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border-t border-rule px-5 py-6 md:px-8">
           <p className="font-semibold">
-            From {detail.tiers[0].setup} <span className="font-normal text-graphite">· 3 bundles · fixed quote after the free audit</span>
+            {detail.tiers[0].setup} <span className="font-normal text-graphite">· fixed build · 7–10 days · $400/mo care</span>
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={site.bookHref}
-              className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
             >
               {site.cta}
             </Link>
             <WhatsAppButton
               label={`Ask about ${product.name}`}
-              message={`Hi Taameer Studio, I want to learn more about ${product.name}.`}
+              message={`Hi Pellworth, I want to learn more about ${product.name}.`}
             />
           </div>
         </div>
       </section>
 
-      {/* Today vs With Taameer Studio pain table */}
+      {/* Today vs with this system */}
       <section className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
         <h2 className="display max-w-[18ch] text-[clamp(2rem,4vw,3.5rem)]">Before and after</h2>
         <div className="mt-10 overflow-x-auto border border-ink">
@@ -179,7 +181,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </section>
 
-      {/* Illustrative math example (when defined, e.g. Taameer Voice for clinics) */}
+      {/* Illustrative math example */}
       {detail.mathExample && (
         <section className="border-y border-rule bg-ink py-20 text-sheet">
           <div className="mx-auto grid max-w-[1400px] gap-10 px-5 md:grid-cols-12 md:px-8">
@@ -259,14 +261,14 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         </div>
       </section>
 
-      {/* Pricing: Basic / Standard / Premium bundles */}
+      {/* Pricing */}
       <section id="pricing" className="border-t border-rule">
         <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
-          <h2 className="display max-w-[18ch] text-[clamp(2rem,4vw,3.5rem)]">Three bundles</h2>
+          <h2 className="display max-w-[18ch] text-[clamp(2rem,4vw,3.5rem)]">Clear pricing</h2>
           <p className="mt-4 max-w-[56ch] text-graphite">
-            Fixed price in writing after the free audit. Call minutes, WhatsApp fees and AI usage are billed at cost, with zero markup.
+            Fixed build $1,500–$2,500, 50% upfront. Ongoing care $400/mo. Tool usage stays on your accounts.
           </p>
-          <ul className="mt-10 grid gap-px border border-ink bg-ink md:grid-cols-3">
+          <ul className="mt-10 grid gap-px border border-ink bg-ink md:grid-cols-2">
             {detail.tiers.map((t) => (
               <li key={t.name} className={`flex flex-col p-6 md:p-8 ${t.featured ? "bg-orange text-[#15171a]" : "bg-sheet"}`}>
                 {t.featured ? <p className="text-sm font-semibold">Most popular</p> : <p className="text-sm font-semibold text-orange">{t.name}</p>}
@@ -276,7 +278,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 <p className="mt-5 flex-1 border-t border-current/20 pt-5">{t.summary}</p>
                 <Link
                   href={site.bookHref}
-                  className={`mt-8 inline-flex min-h-12 items-center justify-center px-6 font-semibold ${t.featured ? "bg-[#15171a] text-[#ff4f00]" : "border border-ink hover:bg-ink hover:text-sheet"}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`mt-8 inline-flex min-h-12 items-center justify-center px-6 font-semibold ${t.featured ? "bg-[#0a0a0a] text-orange" : "border border-ink hover:bg-ink hover:text-sheet"}`}
                 >
                   Start with {t.name}
                 </Link>
@@ -307,7 +311,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
       <PageCta
         line={`Want ${product.name} scoped for your team?`}
-        whatsappMessage={`Hi Taameer Studio, I'd like a free audit for ${product.name}.`}
+        whatsappMessage={`Hi Pellworth, I'd like a 15-minute AI Ops Audit for ${product.name}.`}
       />
     </PageShell>
   );

@@ -1,12 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono } from "next/font/google";
+import { Big_Shoulders, JetBrains_Mono, Outfit } from "next/font/google";
 import { site } from "@/config/site";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import RevealObserver from "@/components/motion/RevealObserver";
 import ScrollProgress from "@/components/motion/ScrollProgress";
 import "./globals.css";
 
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
+const display = Big_Shoulders({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["opsz"],
+  variable: "--font-shoulders",
+  display: "swap",
+});
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -18,23 +36,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#0A0A0A",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={mono.variable} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${outfit.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
-        {/* Marks JS as on, so reveal animations only hide content when they can run. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
-        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
-        <link rel="preconnect" href="https://cdn.fontshare.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" />
       </head>
       <body className="bg-sheet text-ink">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-orange focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-orange focus:px-4 focus:py-2 focus:text-[#0a0a0a]"
         >
           Skip to content
         </a>
@@ -57,16 +71,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 addressRegion: "Uttar Pradesh",
                 addressCountry: "IN",
               },
-              areaServed: ["India", "United Arab Emirates", "Kuwait", "United Kingdom", "Global"],
+              areaServed: ["Global"],
               contactPoint: {
                 "@type": "ContactPoint",
                 contactType: "sales",
                 email: site.email,
                 ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),
-                availableLanguage: ["English", "Hindi"],
+                availableLanguage: ["English"],
               },
               founder: { "@type": "Person", name: site.founder, url: site.founderUrl },
-              sameAs: site.socials.map((s) => s.href),
+              sameAs: site.founderSocials.map((s) => s.href),
             }),
           }}
         />

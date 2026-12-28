@@ -7,7 +7,7 @@ import { site } from "@/config/site";
 export const metadata: Metadata = {
   title: `Leak Report & Guides | ${site.name}`,
   description:
-    "Practical breakdowns of where clinics and growing businesses lose time and leads — missed calls, late WhatsApp replies, no-shows and repeat questions.",
+    "Practical breakdowns of where 5–30 person B2B agencies lose time: unqualified first calls, manual onboarding, and weekly reporting.",
   alternates: { canonical: "/articles" },
 };
 
@@ -15,9 +15,9 @@ export default function ArticlesIndexPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Leak Report"
-        title="Where businesses leak time and leads."
-        intro="Short, practical breakdowns from our Leak Report series. Every number shown in examples is illustrative math — plug in your own figures to audit your business."
+        eyebrow="Ops notes"
+        title="Where agencies leak delivery time."
+        intro="Short breakdowns of intake, onboarding, and weekly reporting. Every number in the examples is illustrative. Use your own figures."
         crumbs={[{ label: "Articles", href: "/articles" }]}
       />
 
@@ -47,7 +47,7 @@ export default function ArticlesIndexPage() {
         </ol>
       </section>
 
-      <PageCta line="Want us to find the biggest leak in your business?" />
+      <PageCta line="Want us to name the first system to build?" />
     </PageShell>
   );
 }

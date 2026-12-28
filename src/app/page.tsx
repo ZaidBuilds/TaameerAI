@@ -22,11 +22,11 @@ export default function Home() {
         <ProofStrip />
         <DayScrubber />
         <Problems />
-        <CtaBand line="Recognise one of these? That is where your audit starts." />
+        <CtaBand line="Recognise one of these? That is where the audit starts." />
         <Services />
         <Process />
         <Work />
-        <CtaBand line="Want a system like these for your business?" />
+        <CtaBand line="Want a system like these for your agency?" />
         <Pricing />
         <Faq />
         <FinalCta />

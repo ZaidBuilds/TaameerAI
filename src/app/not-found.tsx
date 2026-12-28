@@ -15,9 +15,9 @@ export default function NotFound() {
           <Link href="/" className="inline-flex min-h-12 items-center border border-ink px-6 font-semibold hover:bg-ink hover:text-sheet">
             Back to home
           </Link>
-          <Link href="/#book" className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#15171a]">
+          <a href={site.bookHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#0a0a0a]">
             {site.cta}
-          </Link>
+          </a>
         </div>
       </div>
       <p className="text-sm text-graphite">© {new Date().getFullYear()} {site.name}</p>

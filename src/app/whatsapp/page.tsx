@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageShell, { PageHeader } from "@/components/layout/PageShell";
 import { WhatsAppIcon } from "@/components/interactive/WhatsAppButton";
 import { site, whatsappDisplay, whatsappLink } from "@/config/site";
@@ -7,12 +6,12 @@ import WhatsAppRedirect from "./WhatsAppRedirect";
 
 export const metadata: Metadata = {
   title: `WhatsApp | ${site.name}`,
-  description: "Message Taameer Studio directly on WhatsApp to book your free 30-minute AI audit.",
+  description: "Message Pellworth on WhatsApp, or book a 15-minute AI Ops Audit.",
   alternates: { canonical: "/whatsapp" },
 };
 
 export default function WhatsAppPage() {
-  const wa = whatsappLink("Hi Taameer Studio, I'd like a free AI audit.");
+  const wa = whatsappLink("Hi Pellworth, I'd like to book a 15-minute AI Ops Audit.");
   const num = whatsappDisplay();
 
   return (
@@ -20,11 +19,11 @@ export default function WhatsAppPage() {
       {wa && <WhatsAppRedirect href={wa} />}
       <PageHeader
         eyebrow="Direct chat"
-        title={wa ? "Opening WhatsApp." : "Message Taameer Studio."}
+        title={wa ? "Opening WhatsApp." : "Message Pellworth."}
         intro={
           wa
             ? "If WhatsApp does not open automatically, tap the button below to message Zaid directly."
-            : "Direct WhatsApp line is being connected. Book a 30-minute audit slot or email Zaid directly — you will get a reply within 24 hours."
+            : "Direct WhatsApp line is being connected. Book a 15-minute AI Ops Audit or email Zaid directly."
         }
         crumbs={[{ label: "WhatsApp", href: "/whatsapp" }]}
       />
@@ -49,12 +48,14 @@ export default function WhatsAppPage() {
               Email {site.email}
             </a>
           )}
-          <Link
+          <a
             href={site.bookHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-13 items-center border border-ink px-7 font-semibold hover:bg-ink hover:text-sheet"
           >
             {site.cta}
-          </Link>
+          </a>
         </div>
       </section>
     </PageShell>

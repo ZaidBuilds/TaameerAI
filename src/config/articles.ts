@@ -16,132 +16,131 @@ export type Article = {
 
 export const articles: Article[] = [
   {
-    slug: "missed-clinic-calls",
-    issue: "Leak Report 01",
-    tag: "Clinics · Voice AI",
-    title: "6 missed calls a day at a clinic: where the leak actually is",
+    slug: "unqualified-first-calls",
+    issue: "Ops Note 01",
+    tag: "Intake · Qualification",
+    title: "The first call is where agency time disappears",
     summary:
-      "Most clinics do not have a marketing problem. They have a phone-answering gap during lunch, rush hours and after closing.",
+      "Most 5–30 person agencies do not have a lead problem. They have a qualification gap between the form and the calendar.",
     readTime: "3 min read",
-    published: "2026-11-26",
-    serviceSlug: "ai-voice-agents",
-    mathNote: "Example math below is illustrative. Plug in your clinic's own daily calls and consultation fee.",
+    published: "2026-12-20",
+    serviceSlug: "lead-intake",
+    mathNote: "Example math below is illustrative. Plug in your own lead volume and hourly cost.",
     sections: [
       {
-        heading: "Where the leak happens",
+        heading: "Where the time goes",
         body: [
-          "Consider a typical clinic receiving 18 phone calls a day. Even with an attentive front desk, calls arrive while staff are handling walk-in patients, away at lunch, or after clinic hours.",
-          "If 6 calls go unanswered and 3 of those callers were new patients looking for an appointment, most do not call back. They dial the next clinic on Google Maps.",
+          "A form arrives with budget, timeline, and the actual ask. The first call still starts by asking those three things again.",
+          "If 12 calls a week begin without a brief, and each call spends 20 minutes on questions the form already answered, that is 4 hours before any real sales work.",
         ],
       },
       {
         heading: "Example math",
         body: [
-          "At an illustrative first-visit value of ₹1,500, 3 lost new patients a day equals ₹4,500 per day. Across 26 working days in a month, that is ₹1,17,000 in missed first visits alone — before any follow-up treatments.",
-          "The leak is on the phone line, not in your ad spend.",
+          "At an illustrative $80 an hour, 4 hours is $320 a week. Across a month, that is time taken from delivery, not from a lack of demand.",
+          "The leak is the gap between intake and the calendar, not the ad account.",
         ],
       },
       {
         heading: "The fix",
         body: [
-          "Forward unanswered and after-hours calls from your existing clinic number to an AI voice receptionist. It answers in Hindi or English, checks your Google Calendar, books the open slot and sends a WhatsApp confirmation to the patient immediately.",
+          "Lead intake scores the form against the brief you approve. Qualified leads book with the answers attached. Poor-fit leads take the path you chose, and a person still owns the call.",
         ],
       },
     ],
   },
   {
-    slug: "late-whatsapp-replies",
-    issue: "Leak Report 02",
-    tag: "WhatsApp · Lead speed",
-    title: "Reply 3 hours later and the customer already booked elsewhere",
+    slug: "kickoff-rebuilt-by-hand",
+    issue: "Ops Note 02",
+    tag: "Onboarding · Workspace",
+    title: "A signed client should not restart the same setup",
     summary:
-      "Paid leads rarely fail because of your ad creative. They go cold in the hours between a night-time message and next-morning reply.",
+      "Kickoff drag is usually a missing workspace, not a missing process document. The same folder, access list, and note are rebuilt for every account.",
     readTime: "3 min read",
-    published: "2026-11-26",
-    serviceSlug: "whatsapp-chat-agents",
+    published: "2026-12-20",
+    serviceSlug: "client-onboarding",
     sections: [
       {
-        heading: "Where the leak happens",
+        heading: "Where kickoff stalls",
         body: [
-          "A prospect sees your ad at 9 PM and sends a WhatsApp message: 'What is the price?' Your team opens WhatsApp at 12 PM the next day and replies.",
-          "In those 15 hours, the buyer did not sit waiting. They messaged three other providers and booked with whichever business replied clearly first.",
+          "The contract is signed. Someone creates the folder, asks for access, and copies last month's kickoff note.",
+          "Each step waits on a person remembering. The client sees silence. The delivery team sees a project that has not started.",
         ],
       },
       {
-        heading: "Why manual replies fall behind",
+        heading: "Why a checklist is not enough",
         body: [
-          "Most inquiries happen outside 9-to-6 desk hours. Expecting a receptionist or founder to answer WhatsApp in under a minute at 10 PM is unrealistic.",
+          "A checklist still needs someone to open it, assign it, and chase it. If the trigger is a person, the first week depends on who is free.",
         ],
       },
       {
         heading: "The fix",
         body: [
-          "A WhatsApp Business agent connected to your approved pricing and calendar replies in seconds, answers standard questions, qualifies the buyer and books the slot — handing warm conversations to your team with full context.",
+          "When the deal is marked signed, the workspace, checklist, and access request are created from the record you already have. The account lead starts from a filled note.",
         ],
       },
     ],
   },
   {
-    slug: "appointment-no-shows",
-    issue: "Leak Report 05",
-    tag: "Reminders · Workflow",
-    title: "10 appointments booked, 3 empty slots: stopping patient no-shows",
+    slug: "friday-reporting",
+    issue: "Ops Note 03",
+    tag: "Reporting · Weekly ops",
+    title: "Twelve retainer reports should not take a Friday",
     summary:
-      "Most patients who miss an appointment did not cancel on purpose. Nobody reminded them until the slot was already wasted.",
-    readTime: "2 min read",
-    published: "2026-11-26",
-    serviceSlug: "workflow-automation",
-    mathNote: "Example math below is illustrative. Adjust slot value to match your clinic or practice.",
+      "Weekly client reporting fails in the copy step. The numbers already exist in the tools. Someone still rebuilds the deck.",
+    readTime: "3 min read",
+    published: "2026-12-20",
+    serviceSlug: "client-reporting",
+    mathNote: "Example math below is illustrative. Use your own client count and hours per report.",
     sections: [
       {
-        heading: "Where the leak happens",
+        heading: "Where the week goes",
         body: [
-          "Ten patients book for tomorrow. Three do not show up. The slot sits empty while the doctor or specialist waits, and another patient who wanted that hour was turned away earlier.",
+          "Twelve retainer clients. Ninety minutes each to pull numbers, check them, and write the note. That is 18 hours, usually stacked on one day.",
+          "The client does not need a new format. They need the same numbers, on time, with a note when something moved.",
         ],
       },
       {
         heading: "Example math",
         body: [
-          "At an illustrative ₹800 consultation fee, 3 missed slots equals ₹2,400 lost in a single day — without any fault in clinical quality or demand.",
+          "At an illustrative $80 an hour, 18 hours is $1,440 in one week. The cost is delivery time spent assembling a report the tools could have filled.",
         ],
       },
       {
         heading: "The fix",
         body: [
-          "An automated n8n + WhatsApp reminder flow sends one confirmation 24 hours before the visit and a second nudge 1 hour prior, with a simple reschedule option. Once connected to your calendar, no staff member has to chase patients manually.",
+          "The weekly pull reads the source tools, fills one report shape, and alerts the owner if a number is missing. Most agencies review the report, then send it.",
         ],
       },
     ],
   },
   {
-    slug: "repeat-front-desk-questions",
-    issue: "Leak Report 06",
-    tag: "Custom Agents · Ops",
-    title: "The same 20 questions every day for 2 hours: freeing your staff",
+    slug: "ops-that-repeat",
+    issue: "Ops Note 04",
+    tag: "Ops · Workflows",
+    title: "If the same ops step repeats every client, it is a system",
     summary:
-      "Timings, fees, parking, Sunday hours and syllabus PDFs eat hours of skilled staff time every week. A document-grounded agent handles them with sources.",
+      "Agencies of 5–30 people often run intake, kickoff, and reporting as personal habits. The work is real. The method is not written down.",
     readTime: "3 min read",
-    published: "2026-11-26",
-    serviceSlug: "custom-ai-agents",
-    mathNote: "Example time math below is illustrative based on repetitive front-desk inquiries.",
+    published: "2026-12-20",
+    serviceSlug: "client-reporting",
     sections: [
       {
-        heading: "Where the leak happens",
+        heading: "Where the habit hides",
         body: [
-          "'What are your timings?' 'How much is the fee?' 'Is parking available?' 'Are you open on Sunday?' Staff type the same 20 replies 50 times a day.",
-          "Two hours a day across a 25-day month adds up to 50 hours of repetitive typing — time pulled away from patients, students or paying customers.",
+          "One person knows which sheet to update. Another knows which client wants the report on Thursday. When they are out, the week slips.",
         ],
       },
       {
-        heading: "Why generic chatbots fail",
+        heading: "What to systemise first",
         body: [
-          "Rule-based menus frustrate users, while ungrounded AI models guess answers. Buyers and students need accurate replies pulled strictly from your own documents.",
+          "Start with the step that repeats for every client and does not need judgment: capture, route, remind, report. Leave scope calls and creative decisions with the team.",
         ],
       },
       {
         heading: "The fix",
         body: [
-          "A custom RAG agent indexed on your approved PDFs, fee sheets and notices answers routine questions instantly with the source shown, and escalates anything outside the documents straight to a person.",
+          "A 15-minute audit names the first system. The build is fixed price, shipped in 7–10 days, and run on the tools you already use.",
         ],
       },
     ],

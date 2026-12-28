@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 
 const steps = [
   { n: "01", title: "We read it today", body: `A real person replies ${site.responseTime}, on WhatsApp or email.` },
-  { n: "02", title: "A short call", body: "30 minutes on how you get customers and where time leaks. No slides." },
-  { n: "03", title: "Your written audit", body: "Within 24 hours of the call: what to build first, a fixed price and a timeline." },
+  { n: "02", title: "A 15-minute audit", body: "We look at intake, onboarding, and reporting. No slides." },
+  { n: "03", title: "The first system", body: "We name what to build first, with a fixed price and a 7–10 day timeline." },
 ];
 
 export default function ThankYouPage() {
-  const wa = whatsappLink("Hi Taameer, I just sent the contact form.");
+  const wa = whatsappLink("Hi Pellworth, I just sent the contact form.");
   return (
     <PageShell>
       <PageHeader

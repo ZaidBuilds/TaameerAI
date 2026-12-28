@@ -7,29 +7,24 @@ import Eyebrow from "@/components/ui/Eyebrow";
 
 const problems = [
   {
-    p: "Leads message at night. Nobody replies.",
-    fix: "A WhatsApp agent replies in seconds, asks the right questions and books the call.",
-    service: "WhatsApp and chat agents",
+    p: "The first call starts by asking the form again.",
+    fix: "Lead intake scores the brief and books only when the fit is real.",
+    service: "Lead intake",
   },
   {
-    p: "Calls go to voicemail.",
-    fix: "A voice agent answers every call, books into your calendar and sends the confirmation.",
-    service: "AI voice agents",
+    p: "A signed client waits on a blank folder.",
+    fix: "Onboarding creates the workspace, checklist, and access request from the record.",
+    service: "Client onboarding",
   },
   {
-    p: "Your team copies data between five tools.",
-    fix: "One n8n workflow moves forms, CRM, sheets and invoices without anyone touching them.",
-    service: "Workflow automation",
+    p: "Friday is spent rebuilding client reports.",
+    fix: "Weekly reporting pulls the numbers and flags a missing source.",
+    service: "Weekly reporting",
   },
   {
-    p: "Customers ask the same twenty questions.",
-    fix: "An agent trained on your documents answers with sources and hands hard cases to a human.",
-    service: "Custom AI agents",
-  },
-  {
-    p: "The website looks fine but brings in nothing.",
-    fix: "A fast site with a chat agent, instant booking and lead tracking built in.",
-    service: "AI-powered web apps",
+    p: "The same ops step lives in one person's head.",
+    fix: "The workflow is written down, logged, and run on the tools you already use.",
+    service: "Ops workflows",
   },
 ];
 
@@ -41,12 +36,12 @@ export default function Problems() {
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 md:px-8 md:py-36 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
-            <Eyebrow className="text-graphite">Where businesses leak</Eyebrow>
+            <Eyebrow className="text-graphite">Where agencies leak</Eyebrow>
             <h2 id="problems-title" className="display mt-6 text-[clamp(2.5rem,5vw,4.75rem)]">
               <Lines lines={["Sound", "familiar?"]} />
             </h2>
             <p data-reveal className="mt-6 max-w-[34ch] text-lg text-graphite">
-              Five leaks we fix most. Open one to see the fix.
+              Four leaks we fix most. Open one to see the fix.
             </p>
           </div>
         </div>
@@ -65,7 +60,7 @@ export default function Problems() {
                   <span className={`text-[clamp(1.375rem,2.6vw,2.25rem)] font-semibold leading-tight tracking-tight transition-colors ${on ? "text-ink" : "text-graphite hover:text-ink"}`}>
                     {x.p}
                   </span>
-                  <span aria-hidden className={`flex h-11 w-11 items-center justify-center rounded-full transition-[background-color,color,transform] duration-500 ease-[var(--ease-out)] ${on ? "rotate-45 bg-orange text-white" : "bg-white text-ink ring-1 ring-rule"}`}>
+                  <span aria-hidden className={`flex h-11 w-11 items-center justify-center rounded-full transition-[background-color,color,transform] duration-500 ease-[var(--ease-out)] ${on ? "rotate-45 bg-orange text-[#0a0a0a]" : "bg-surface text-ink ring-1 ring-rule"}`}>
                     <Plus size={18} weight="bold" />
                   </span>
                 </button>

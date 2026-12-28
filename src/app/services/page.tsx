@@ -5,9 +5,9 @@ import { pillarsWithProducts } from "@/config/products";
 import { serviceDetails } from "@/config/services";
 
 export const metadata: Metadata = {
-  title: "Services: Websites, AI Agents & Automation | Taameer Studio",
+  title: "Systems: Lead Intake, Onboarding & Reporting | Pellworth",
   description:
-    "Websites and landing pages, AI voice receptionists, WhatsApp agents, n8n workflow automation, custom AI agents and AI web apps for growing businesses in India and abroad.",
+    "Three production systems for 5–30 person B2B agencies: lead intake and pre-call qualification, client onboarding and workspace automation, and weekly client reporting.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,8 +19,8 @@ export default function ServicesIndex() {
     <PageShell>
       <PageHeader
         eyebrow="Services"
-        title="Get customers. Answer them. Run the rest."
-        intro="Six services in three jobs. Each fixes one place where a business loses customers or time. The free audit tells you which one pays first."
+        title="Three systems. One agency ops stack."
+        intro="Lead intake, client onboarding, and weekly reporting. Each ships in 7–10 days. The audit names which one to build first."
         crumbs={[{ label: "Services", href: "/services" }]}
       />
 
@@ -61,7 +61,7 @@ export default function ServicesIndex() {
         </div>
         ))}
         <p className="mt-12 text-graphite">
-          Builds start from ₹19,999. Fixed quote after the audit. Third-party costs like call minutes and WhatsApp fees are billed at cost.
+          Fixed build $1,500–$2,500, 50% upfront. Ongoing care $400/mo. Tool usage stays on your accounts.
         </p>
       </section>
 

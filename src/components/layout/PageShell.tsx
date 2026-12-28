@@ -21,7 +21,7 @@ export default function PageShell({ children }: { children: React.ReactNode }) {
       <a
         href={wa ?? "/whatsapp"}
         {...(wa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="group fixed bottom-5 right-5 z-30 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-5 font-medium text-white shadow-[0_12px_30px_-10px_rgba(11,12,14,0.5)] transition-[transform,background-color] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:bg-orange"
+        className="group fixed bottom-5 right-5 z-30 inline-flex min-h-12 items-center gap-2 bg-ink px-5 font-medium text-[#0a0a0a] transition-[transform,background-color] duration-300 ease-[var(--ease-out)] hover:-translate-y-0.5 hover:bg-orange"
       >
         <WhatsAppIcon size={18} />
         <span className="hidden sm:inline">{num ? `WhatsApp ${num}` : "WhatsApp us"}</span>
@@ -47,8 +47,7 @@ export function PageHeader({
   const titleLines = lines.length > 1 ? lines : [title];
   return (
     <header className="px-3 md:px-5">
-      <div className="relative isolate overflow-hidden rounded-[28px] bg-panel px-6 pb-14 pt-16 text-white md:rounded-[36px] md:px-12 md:pb-20 md:pt-24">
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-32 -z-10 h-[460px] w-[460px] rounded-full bg-orange/20 blur-[120px]" />
+      <div className="relative isolate overflow-hidden border-b border-rule bg-panel px-6 pb-14 pt-16 text-white md:px-12 md:pb-20 md:pt-24">
         <div className="mx-auto max-w-[1400px]">
           {crumbs.length > 0 && (
             <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs uppercase tracking-[0.12em] text-white/40">
@@ -89,11 +88,11 @@ export function PageCta({
   const wa = whatsappLink(whatsappMessage);
   return (
     <section className="px-3 py-20 md:px-5">
-      <div className="relative isolate overflow-hidden rounded-[28px] bg-surface px-6 py-14 md:rounded-[36px] md:px-12 md:py-20">
+      <div className="relative isolate overflow-hidden border border-rule bg-surface px-6 py-14 md:px-12 md:py-20">
         <div className="mx-auto max-w-[1400px]">
           <h2 className="display max-w-[20ch] text-[clamp(2rem,4.5vw,3.75rem)]">{line}</h2>
           <p data-reveal className="mt-6 max-w-[52ch] text-lg text-graphite">
-            Free 30-minute call. A written audit after it. You keep the plan, even if you never hire us.
+            15-minute audit. We name the system to build first. You keep the notes, even if you never hire us.
           </p>
           <div data-reveal className="mt-10 flex flex-wrap gap-3">
             <PillButton href={site.bookHref} tone="dark">

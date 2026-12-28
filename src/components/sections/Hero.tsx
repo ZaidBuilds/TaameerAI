@@ -1,26 +1,17 @@
-import { site, whatsappLink } from "@/config/site";
+import { site } from "@/config/site";
 import Lines from "@/components/motion/Lines";
-import WordRotator from "@/components/motion/WordRotator";
 import Eyebrow from "@/components/ui/Eyebrow";
 import PillButton from "@/components/ui/PillButton";
 import HeroFeed from "@/components/sections/HeroFeed";
 
-const rotating = ["handles them.", "answers calls.", "books them.", "follows up."] as const;
-
-/** Dark rounded panel on the white page. Headline lines rise on load. */
+/** Full-bleed dark hero. Headline lines rise on load. */
 export default function Hero() {
-  const wa = whatsappLink();
   return (
-    <section id="top" className="px-3 pt-[88px] md:px-5">
-      <div
-        data-reveal="scale"
-        className="relative isolate overflow-hidden rounded-[28px] bg-panel text-white md:rounded-[36px]"
-      >
-        {/* Soft orange glow + faint grid. Decorative. */}
-        <div aria-hidden className="pointer-events-none absolute -bottom-40 -right-40 -z-10 h-[520px] w-[520px] rounded-full bg-orange/25 blur-[120px]" />
+    <section id="top" className="border-b border-rule pt-[88px]">
+      <div className="relative isolate overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.08]"
           style={{
             backgroundImage:
               "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
@@ -29,31 +20,25 @@ export default function Hero() {
           }}
         />
 
-        <div className="mx-auto grid max-w-[1400px] gap-12 px-6 pb-10 pt-14 md:px-12 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-14">
-          <div className="lg:col-span-7">
+        <div className="mx-auto grid min-w-0 max-w-[1400px] gap-12 px-5 pb-10 pt-14 md:px-8 md:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-14">
+          <div className="min-w-0 lg:col-span-7">
             <div data-reveal style={{ "--d": "200ms" } as React.CSSProperties}>
               <Eyebrow live className="text-white/70">
-                {site.category} · Working worldwide
+                {site.category}
               </Eyebrow>
             </div>
 
-            <h1 className="display mt-8 text-[clamp(2.75rem,6.4vw,6rem)]">
+            <h1 className="display mt-8 text-[clamp(3rem,7vw,6.5rem)]">
               <Lines
                 delay={250}
-                lines={[
-                  "Websites that",
-                  "bring customers.",
-                  <>
-                    AI that <WordRotator words={rotating} className="text-orange" />
-                  </>,
-                ]}
+                lines={["Systems that", "run the", <span key="agency">agency.</span>]}
               />
             </h1>
 
             <p
               data-reveal
               style={{ "--d": "650ms" } as React.CSSProperties}
-              className="mt-8 max-w-[46ch] text-lg leading-relaxed text-white/65"
+              className="mt-8 max-w-[48ch] text-lg leading-relaxed text-white/65"
             >
               {site.sub}
             </p>
@@ -63,11 +48,8 @@ export default function Hero() {
               style={{ "--d": "780ms" } as React.CSSProperties}
               className="mt-10 flex flex-wrap items-center gap-3"
             >
-              <PillButton href={site.bookHref} tone="light">
+              <PillButton href={site.bookHref} tone="orange">
                 {site.cta}
-              </PillButton>
-              <PillButton href={wa ?? "/whatsapp"} tone="ghost-dark">
-                Chat on WhatsApp
               </PillButton>
             </div>
           </div>
@@ -75,14 +57,14 @@ export default function Hero() {
           <div
             data-reveal
             style={{ "--d": "900ms" } as React.CSSProperties}
-            className="lg:col-span-5 lg:self-end"
+            className="min-w-0 lg:col-span-5 lg:self-end"
           >
             <HeroFeed />
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-[1400px] items-center justify-between border-t border-white/10 px-6 py-5 md:px-12">
-          <p className="eyebrow text-white/40">Audit first · Fixed price · We run it after launch</p>
+        <div className="mx-auto flex max-w-[1400px] items-center justify-between border-t border-white/10 px-5 py-5 md:px-8">
+          <p className="eyebrow text-white/40">7–10 days · Fixed USD · Care after launch</p>
           <p className="eyebrow hidden items-center gap-3 text-white/40 sm:inline-flex">
             Scroll
             <span aria-hidden className="relative block h-px w-12 overflow-hidden bg-white/15">

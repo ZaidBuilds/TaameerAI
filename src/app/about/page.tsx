@@ -6,18 +6,18 @@ import { site } from "@/config/site";
 export const metadata: Metadata = {
   title: `About | ${site.name}`,
   description:
-    "Taameer Studio is an AI engineering agency founded by Mohd Zaid in Meerut, India. We audit how a business runs before writing a line of automation.",
+    "Pellworth is a B2B AI Systems & Ops agency founded by Mohd Zaid. We audit intake, onboarding, and reporting before writing a line of automation.",
   alternates: { canonical: "/about" },
 };
 
 const principles = [
   {
     title: "Audit before we build.",
-    body: "No system gets built until a 30-minute audit proves where time or leads are actually leaking.",
+    body: "No system gets built until a 15-minute audit names where intake, onboarding, or reporting is leaking time.",
   },
   {
     title: "Build on your tools.",
-    body: "Your existing phone number, Google Calendar, WhatsApp Business and CRM. No forced platform switch.",
+    body: "Your existing CRM, workspace, and reporting tools. No forced platform switch.",
   },
   {
     title: "Everything stays yours.",
@@ -25,7 +25,7 @@ const principles = [
   },
   {
     title: "Third-party costs at cost.",
-    body: "Call minutes, Meta WhatsApp fees and LLM tokens are billed directly at cost with zero markup.",
+    body: "Tool usage stays on your accounts. The build price and the care fee are the commercial terms.",
   },
   {
     title: "Honest by default.",
@@ -47,7 +47,7 @@ const story = [
   {
     place: "In-house",
     title: "Products to prove the craft.",
-    body: "Ray the voice receptionist, JantaX, CoRide, Friday and 50+ n8n workflows. Built on our own time so clients get patterns that already work.",
+    body: "Ray the voice intake demo, JantaX, CoRide, Friday and 50+ n8n workflows. Built so client systems start from patterns that already run.",
   },
   {
     place: "Global",
@@ -60,9 +60,9 @@ export default function AboutPage() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="About Taameer Studio"
-        title="Audit first. Then build what pays."
-        intro="Taameer is a web and AI studio. We build practical websites, AI voice receptionists, WhatsApp agents, n8n workflows and full-stack web apps that take repetitive work off small teams."
+        eyebrow="About Pellworth"
+        title="Audit first. Then build the system."
+        intro="Pellworth is a B2B AI Systems & Ops agency. We build lead intake, client onboarding, and weekly reporting for 5–30 person agencies."
         crumbs={[{ label: "About", href: "/about" }]}
       />
 
@@ -85,7 +85,7 @@ export default function AboutPage() {
             <p className="text-sm font-semibold text-orange">Founder</p>
             <h2 className="display mt-3 text-[clamp(2rem,4vw,3.5rem)]">You work directly with the builder.</h2>
             <p className="mt-6 text-graphite">
-              Taameer Studio is led by {site.founder} ({site.founderHandle}) from Meerut, Uttar Pradesh, India. We work with clinics, coaching institutes and growing service businesses across India, the Gulf, the UK and globally.
+              Pellworth is led by {site.founder} ({site.founderHandle}). We work with 5–30 person B2B agencies: recruiting, performance marketing, leadgen, and dev studios.
             </p>
             <div className="mt-8 border-t border-rule pt-6">
               <p className="text-sm font-semibold">Founder links ({site.founderHandle})</p>

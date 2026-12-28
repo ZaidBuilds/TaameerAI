@@ -4,7 +4,7 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Privacy Policy | ${site.name}`,
-  description: "How Taameer Studio handles consultation bookings, WhatsApp inquiries and client system data.",
+  description: "How Pellworth handles audit bookings, WhatsApp inquiries and client system data.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -19,11 +19,11 @@ const sections = [
   },
   {
     title: "3. How we use that information",
-    body: "We use your contact details and pre-call notes strictly to prepare your written AI audit, conduct your 30-minute consultation and reply to your inquiry. We do not sell, rent or share your contact details with third-party marketers.",
+    body: "We use your contact details and pre-call notes strictly to prepare your AI Ops Audit, conduct the 15-minute call and reply to your inquiry. We do not sell, rent or share your contact details with third-party marketers.",
   },
   {
     title: "4. Client project data",
-    body: "When we build an AI voice agent, WhatsApp bot or workflow automation for your business, operational data stays in your own tools (such as your Google Calendar, Google Sheets, CRM or database). We never reuse client business data or customer transcripts to train public AI models.",
+    body: "When we build lead intake, onboarding, or reporting systems for your agency, operational data stays in your own tools (such as your CRM, workspace, sheets or database). We never reuse client business data to train public AI models.",
   },
   {
     title: "5. Third-party services",

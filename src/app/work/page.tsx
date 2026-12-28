@@ -7,7 +7,7 @@ import { site } from "@/config/site";
 export const metadata: Metadata = {
   title: `Work & Case Studies | ${site.name}`,
   description:
-    "Real client projects, live platforms and in-house products built by Taameer Studio: Gyannova, ICanTake, Ray voice AI receptionist, Subharti Smart Assistant, JantaX, CoRide and Friday.",
+    "Real client projects, live platforms and in-house products built by Pellworth: Gyannova, ICanTake, Ray voice intake, Subharti Smart Assistant, JantaX, CoRide and Friday.",
   alternates: { canonical: "/work" },
 };
 

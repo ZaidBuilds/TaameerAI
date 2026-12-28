@@ -1,60 +1,52 @@
 "use client";
 
 import { useState } from "react";
-import { whatsappLink } from "@/config/site";
+import { site } from "@/config/site";
 
-const inr = (n: number) =>
-  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
+const usd = (n: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
 
-type Key = "days" | "calls" | "missed" | "callBuy" | "chats" | "chatLost" | "value" | "hours" | "hourValue";
+type Key = "clients" | "leads" | "unqualified" | "onboardHours" | "reportHours" | "hourValue";
 type Field = { key: Key; label: string; max: number; step?: number; prefix?: string; suffix?: string };
 
 const groups: { title: string; fields: Field[] }[] = [
   {
-    title: "Your business",
+    title: "Your agency",
     fields: [
-      { key: "days", label: "Working days a month", max: 31 },
-      { key: "value", label: "Average value of one customer", max: 500000, step: 100, prefix: "₹" },
+      { key: "clients", label: "Retainer clients", max: 80 },
+      { key: "hourValue", label: "What one hour of delivery time is worth", max: 500, step: 5, prefix: "$" },
     ],
   },
   {
-    title: "Leak 1 · Missed calls",
+    title: "Leak 1 · Unqualified first calls",
     fields: [
-      { key: "calls", label: "Calls a day", max: 500 },
-      { key: "missed", label: "Calls nobody picks up", max: 100, suffix: "%" },
-      { key: "callBuy", label: "Of those, would have bought", max: 100, suffix: "%" },
+      { key: "leads", label: "Inbound leads a week", max: 200 },
+      { key: "unqualified", label: "First calls that start without a brief", max: 100, suffix: "%" },
     ],
   },
   {
-    title: "Leak 2 · Slow replies",
-    fields: [
-      { key: "chats", label: "WhatsApp / DM enquiries a day", max: 500 },
-      { key: "chatLost", label: "Lost to slow or no reply", max: 100, suffix: "%" },
-    ],
+    title: "Leak 2 · Manual onboarding",
+    fields: [{ key: "onboardHours", label: "Hours to open one new client workspace", max: 40, step: 0.5 }],
   },
   {
-    title: "Leak 3 · Manual work",
-    fields: [
-      { key: "hours", label: "Hours a day on copy-paste, bills, follow-ups", max: 24, step: 0.5 },
-      { key: "hourValue", label: "What one hour of your time is worth", max: 100000, step: 50, prefix: "₹" },
-    ],
+    title: "Leak 3 · Weekly reporting",
+    fields: [{ key: "reportHours", label: "Hours to assemble one client report", max: 12, step: 0.25 }],
   },
 ];
 
-/** Three leaks from the Leak Report series. Illustrative: the inputs are the owner's own numbers. */
+/** Illustrative ops cost. Inputs are the agency's own numbers. */
 export function computeLeaks(v: Record<Key, number>) {
-  const calls = Math.round(((v.calls * v.missed) / 100) * (v.callBuy / 100) * v.days) * v.value;
-  const chats = Math.round(((v.chats * v.chatLost) / 100) * v.days) * v.value;
-  const manual = Math.round(v.hours * v.hourValue * v.days);
-  return { calls, chats, manual, total: calls + chats + manual };
+  const intake = Math.round(v.leads * (v.unqualified / 100) * 0.33 * v.hourValue * 4);
+  const onboard = Math.round(v.onboardHours * v.hourValue * Math.max(1, Math.round(v.clients / 6)));
+  const reporting = Math.round(v.clients * v.reportHours * v.hourValue * 4);
+  return { intake, onboard, reporting, total: intake + onboard + reporting };
 }
 
 export default function LeakCheck() {
   const [v, setV] = useState<Record<Key, number>>({
-    days: 26, value: 1500, calls: 20, missed: 25, callBuy: 40, chats: 15, chatLost: 10, hours: 2, hourValue: 300,
+    clients: 12, leads: 40, unqualified: 30, onboardHours: 4, reportHours: 1.5, hourValue: 80,
   });
   const leaks = computeLeaks(v);
-  const wa = whatsappLink(`Hi Taameer Studio, my Leak Check shows about ${inr(leaks.total)} a month. Can we talk?`);
 
   return (
     <div className="grid gap-px border border-ink bg-ink lg:grid-cols-[1.4fr_1fr]">
@@ -86,51 +78,46 @@ export default function LeakCheck() {
             ))}
           </fieldset>
         ))}
-        <p className="text-sm text-graphite">Use your own numbers. This is an estimate, not a promise.</p>
-        {/* Phones: the result panel sits above the form, so repeat the live total where the thumb is. */}
+        <p className="text-sm text-graphite">Use your own numbers. This is an estimate, not a promise. Onboarding assumes about one new client for every six retainers in a month.</p>
         <div className="flex items-center justify-between gap-4 border border-ink bg-ink p-4 text-sheet lg:hidden">
-          <span className="text-sm text-sheet/75">Your leak</span>
-          <span className="text-2xl font-semibold tabular-nums">{inr(leaks.total)}<span className="text-sm font-normal text-sheet/75"> / month</span></span>
+          <span className="text-sm text-sheet/75">Your ops cost</span>
+          <span className="text-2xl font-semibold tabular-nums">{usd(leaks.total)}<span className="text-sm font-normal text-sheet/75"> / month</span></span>
         </div>
-        {wa && (
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center justify-center bg-orange px-6 font-semibold text-[#15171a] lg:hidden"
-          >
-            Fix my biggest leak — WhatsApp us
-          </a>
-        )}
+        <a
+          href={site.bookHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-12 items-center justify-center bg-orange px-6 font-semibold text-[#0a0a0a] lg:hidden"
+        >
+          {site.cta}
+        </a>
       </form>
       <div className="order-first flex flex-col justify-between bg-ink p-6 text-sheet md:p-8 lg:order-none lg:sticky lg:top-0 lg:self-start" aria-live="polite">
         <div>
-          <p className="text-sm font-semibold text-orange">Estimated leak</p>
-          <p className="display mt-4 text-[clamp(2.5rem,5vw,4.5rem)] tabular-nums">{inr(leaks.total)}</p>
-          <p className="mt-1 text-sheet/75">per month · {inr(leaks.total * 12)} a year</p>
+          <p className="text-sm font-semibold text-orange">Estimated monthly ops cost</p>
+          <p className="display mt-4 text-[clamp(2.5rem,5vw,4.5rem)] tabular-nums">{usd(leaks.total)}</p>
+          <p className="mt-1 text-sheet/75">per month · {usd(leaks.total * 12)} a year</p>
           <dl className="mt-8 border-t border-sheet/25">
             {[
-              ["Missed calls", leaks.calls],
-              ["Slow replies", leaks.chats],
-              ["Manual work", leaks.manual],
+              ["Unqualified first calls", leaks.intake],
+              ["Manual onboarding", leaks.onboard],
+              ["Weekly reporting", leaks.reporting],
             ].map(([label, n]) => (
               <div key={label as string} className="flex justify-between gap-4 border-b border-sheet/20 py-3">
                 <dt className="text-sheet/75">{label}</dt>
-                <dd className="font-semibold tabular-nums">{inr(n as number)}</dd>
+                <dd className="font-semibold tabular-nums">{usd(n as number)}</dd>
               </div>
             ))}
           </dl>
         </div>
-        {wa && (
-          <a
-            href={wa}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-12 items-center justify-center bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5"
-          >
-            Fix my biggest leak — WhatsApp us
-          </a>
-        )}
+        <a
+          href={site.bookHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-8 inline-flex min-h-12 items-center justify-center bg-orange px-6 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
+        >
+          {site.cta}
+        </a>
       </div>
     </div>
   );

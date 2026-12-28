@@ -1,7 +1,5 @@
 import type { ProductId } from "./products";
 
-// Industry landing pages under /industries/[slug].
-// `live: false` = shown on the hub as "talk to us", no page yet.
 export type Industry = {
   slug: string;
   name: string;
@@ -23,107 +21,138 @@ export type Industry = {
   ctaLine?: string;
 };
 
+const offerPackages = [
+  {
+    name: "Lead Intake",
+    contents: ["Scored inbound leads", "Pre-call brief attached to the booking", "Owner alert when a lead is ready"],
+    setup: "$1,500–$2,500",
+    monthly: "+ $400/mo care",
+  },
+  {
+    name: "Client Onboarding",
+    featured: true,
+    contents: ["Workspace created when the deal is signed", "Access and asset requests", "Kickoff note filled from intake"],
+    setup: "$1,500–$2,500",
+    monthly: "+ $400/mo care",
+  },
+  {
+    name: "Weekly Reporting",
+    contents: ["Numbers pulled from your tools", "One report shape per client", "Alert if a source fails"],
+    setup: "$1,500–$2,500",
+    monthly: "+ $400/mo care",
+  },
+];
+
+const sharedSteps = [
+  { title: "15-minute audit", body: "We look at intake, onboarding, and reporting, and name the system to build first." },
+  { title: "Fixed scope", body: "Price, timeline, and the tools involved are written down. 50% to start." },
+  { title: "Build in 7–10 days", body: "The system is built on your accounts and tested with a real record." },
+  { title: "Care if you want it", body: "$400/mo to monitor, fix, and adjust. Cancel any month." },
+];
+
+const sharedFaqs = [
+  { q: "Who is this for?", a: "B2B agencies with 5–30 people. If the team is smaller or the work is not client delivery, we will say so on the audit." },
+  { q: "Do we change tools?", a: "No. The system writes into the CRM, workspace, and reporting tools you already use." },
+  { q: "What does it cost?", a: "A fixed build of $1,500–$2,500, 50% upfront. Ongoing care is $400/mo. Tool usage stays on your accounts." },
+  { q: "How fast is it live?", a: "7–10 days after kickoff, once access and the brief are in." },
+];
+
 export const industries: Industry[] = [
   {
-    slug: "clinics",
-    name: "Clinics",
-    tile: "Every patient call answered, booked and confirmed on WhatsApp.",
+    slug: "recruiting",
+    name: "Recruiting agencies",
+    tile: "Candidate and client intake scored, then onboarded without a rebuilt folder.",
     live: true,
-    eyebrow: "AI front desk for clinics",
-    seoTitle: "AI Receptionist & Front Desk for Clinics in India",
-    headline: "Never miss a patient call again.",
+    eyebrow: "For recruiting agencies",
+    seoTitle: "AI Ops for Recruiting Agencies",
+    headline: "Stop qualifying every search by hand.",
     intro:
-      "An AI front desk for your clinic. It answers calls in Hindi and English, books the slot into your calendar and confirms on WhatsApp. Live in about 10 days, run by us.",
+      "For 5–30 person recruiting agencies. Lead intake scores the search, onboarding opens the client workspace, and weekly reporting shows pipeline movement without a Friday rebuild.",
     pains: [
-      { quote: "Call miss ho jaati hai.", detail: "Lunch, rush hour and after closing: the phone rings and nobody picks up." },
-      { quote: "Raat ko koi nahi uthata.", detail: "Patients call at 9 pm, get no answer and book the clinic down the road." },
-      { quote: "Patient confirm karke aata nahi.", detail: "No-shows leave empty slots, and nobody had time to send a reminder." },
-      { quote: "WhatsApp ka reply late jaata hai.", detail: "Messages wait for hours while the desk handles patients in front of them." },
+      { quote: "The brief is still in the email thread.", detail: "A new search starts, and the requirements are copied from a call note into three places." },
+      { quote: "Kickoff waits on access.", detail: "The client signed. Someone still has to ask for the ATS login and the job list." },
+      { quote: "The weekly update is a spreadsheet.", detail: "Pipeline numbers are pasted the night before the client call." },
+      { quote: "Poor-fit searches take the first call.", detail: "Budget, role, and timeline were never checked before the calendar filled." },
     ],
-    calculator: true,
-    rayDemo: true,
-    packages: [
-      {
-        name: "Missed-Call Rescue",
-        contents: ["Missed call → instant WhatsApp reply", "Booking link in the reply", "Appointment reminders"],
-        setup: "from ₹19,999",
-        monthly: "+ ₹2,999/mo",
-      },
-      {
-        name: "AI Front Desk",
-        featured: true,
-        contents: ["Everything in Missed-Call Rescue", "Voice agent on your clinic number, Hindi + English", "Calendar booking + WhatsApp confirmation", "Weekly report of every call"],
-        setup: "₹44,999",
-        monthly: "+ ₹6,999/mo",
-      },
-      {
-        name: "Clinic Growth System",
-        contents: ["Everything in AI Front Desk", "Google review requests after visits", "Recall and no-show campaigns", "Clinic website or landing page"],
-        setup: "₹89,999+",
-        monthly: "+ ₹14,999/mo",
-      },
-    ],
-    steps: [
-      { title: "Patient calls", body: "Your number rings. If the desk is busy or closed, the AI answers." },
-      { title: "AI answers", body: "Timings, fees, doctors, directions, in Hindi or English." },
-      { title: "Slot booked", body: "It checks your calendar and books a free slot." },
-      { title: "WhatsApp confirm", body: "Patient gets a confirmation and a reminder. You get a summary." },
-    ],
-    segments: ["Dental", "Eye", "Skin & hair", "Physiotherapy", "IVF & fertility", "Diagnostic labs"],
-    serviceIds: ["voice", "chat", "web"],
-    caseId: "ray",
-    ctaLine: "Find out how many calls you miss. Free.",
-    faqs: [
-      { q: "Is patient data safe?", a: "Bookings and call logs stay in your own calendar and accounts. We never use your patients' data to train public AI models." },
-      { q: "Will patients understand the AI?", a: "It speaks short, natural Hindi or English. You listen to test calls and approve the voice before it goes live." },
-      { q: "What if a patient needs a real person?", a: "It forwards the call or sends your staff an instant WhatsApp alert. It never gives medical advice." },
-      { q: "What does it cost to run each month?", a: "The package fee plus call minutes and WhatsApp fees billed at cost. You see the expected monthly total before you sign." },
-      { q: "Do I need new software or a new number?", a: "No. It works with your existing number and Google Calendar, or your clinic software where possible." },
-    ],
+    packages: offerPackages,
+    steps: sharedSteps,
+    segments: ["Retained search", "Contingent recruiting", "Contract staffing", "Boutique talent firms"],
+    serviceIds: ["intake", "onboarding", "reporting"],
+    caseId: "automations",
+    ctaLine: "See which recruiting workflow to systemise first.",
+    faqs: sharedFaqs,
   },
   {
-    slug: "education",
-    name: "Coaching & education",
-    tile: "Courses, live classes, payments and student updates in one platform.",
+    slug: "performance-marketing",
+    name: "Performance marketing",
+    tile: "New accounts onboarded, and weekly client numbers pulled without a deck rebuild.",
     live: true,
-    eyebrow: "For coaching institutes and educators",
-    seoTitle: "Websites, LMS & WhatsApp Automation for Coaching Institutes",
-    headline: "Run your institute from one platform, not ten chats.",
+    eyebrow: "For performance marketing agencies",
+    seoTitle: "AI Ops for Performance Marketing Agencies",
+    headline: "The weekly client report should already be filled.",
     intro:
-      "Websites, learning platforms and WhatsApp automation for coaching institutes and educators. Admissions, payments, live classes and reminders handled by the system, like the Gyannova platform we built.",
+      "For 5–30 person performance marketing agencies. Intake qualifies the account, onboarding opens the workspace, and weekly reporting pulls the numbers your clients already ask for.",
     pains: [
-      { quote: "Fees chase karni padti hai.", detail: "Payments arrive by UPI screenshots, and someone matches them by hand." },
-      { quote: "Class ka link sabko bhejna padta hai.", detail: "Zoom links, timings and changes go out one chat at a time." },
-      { quote: "Enquiry aayi, reply kal gaya.", detail: "Admission enquiries from ads and Instagram wait until someone is free." },
-      { quote: "Sab data alag-alag jagah hai.", detail: "Students in one sheet, payments in another, attendance in a register." },
+      { quote: "Onboarding is a checklist in someone's head.", detail: "Pixels, ad accounts, and creative access are chased after the contract is signed." },
+      { quote: "Friday is for screenshots.", detail: "Spend, CPA, and pipeline are copied into a deck for every retainer." },
+      { quote: "A lead form is not a brief.", detail: "Sales calls start by asking budget and offer again." },
+      { quote: "A broken export shows up in the client call.", detail: "Nobody saw the missing number until the meeting started." },
     ],
-    steps: [
-      { title: "Student enquires", body: "On the website, WhatsApp or an ad. The agent replies in seconds." },
-      { title: "Enrols and pays", body: "Razorpay checkout with an automatic receipt." },
-      { title: "Joins classes", body: "Live classes are created and links sent on WhatsApp." },
-      { title: "Stays on track", body: "Reminders, updates and progress without anyone typing them." },
+    packages: offerPackages,
+    steps: sharedSteps,
+    segments: ["Paid social", "Paid search", "Full-funnel retainers", "Creative plus media"],
+    serviceIds: ["reporting", "onboarding", "intake"],
+    caseId: "automations",
+    ctaLine: "See which reporting or onboarding step to systemise first.",
+    faqs: sharedFaqs,
+  },
+  {
+    slug: "leadgen",
+    name: "Leadgen agencies",
+    tile: "Inbound demand scored before a setter call, then reported back to the client.",
+    live: true,
+    eyebrow: "For leadgen agencies",
+    seoTitle: "AI Ops for Leadgen Agencies",
+    headline: "Qualify the lead before it hits a setter.",
+    intro:
+      "For 5–30 person leadgen agencies. Intake scores inbound demand, onboarding opens the client workspace, and weekly reporting shows what was delivered without a manual tally.",
+    pains: [
+      { quote: "Setters call leads that were never scored.", detail: "Budget, geography, and intent sit in the form and nobody reads them before the dial." },
+      { quote: "Client delivery is counted by hand.", detail: "Appointments and qualified leads are tallied from three sheets before the weekly note." },
+      { quote: "A new client waits on the same setup.", detail: "Routing rules and the reporting sheet are rebuilt for every account." },
+      { quote: "The owner finds the miss on Monday.", detail: "A source stopped sending, and the gap showed up in the client review." },
     ],
-    segments: ["Coaching institutes", "Online educators", "Test prep", "Skill and language courses", "Colleges and departments"],
-    serviceIds: ["apps", "web", "chat"],
+    packages: offerPackages,
+    steps: sharedSteps,
+    segments: ["Appointment setting", "Outbound plus inbound", "Pay-per-lead", "Niche B2B leadgen"],
+    serviceIds: ["intake", "reporting", "onboarding"],
+    caseId: "automations",
+    ctaLine: "See which leadgen workflow to systemise first.",
+    faqs: sharedFaqs,
+  },
+  {
+    slug: "dev-studios",
+    name: "Dev studios",
+    tile: "Project intake, kickoff workspaces, and weekly client status without the rebuild.",
+    live: true,
+    eyebrow: "For dev studios",
+    seoTitle: "AI Ops for Dev Studios",
+    headline: "Kickoff should start from a workspace, not a blank repo note.",
+    intro:
+      "For 5–30 person dev studios. Intake qualifies the project, onboarding opens the workspace and access list, and weekly reporting sends status without a manual write-up.",
+    pains: [
+      { quote: "Discovery calls repeat the RFP.", detail: "Stack, timeline, and budget were in the form. The call starts by asking again." },
+      { quote: "Kickoff is a folder and a hope.", detail: "Repo access, staging, and the first-week plan are assembled after the contract." },
+      { quote: "Status is written from memory.", detail: "The weekly client note is reconstructed from tickets and chat." },
+      { quote: "A stalled access request is invisible.", detail: "The project waits, and nobody owns the chase." },
+    ],
+    packages: offerPackages,
+    steps: sharedSteps,
+    segments: ["Product studios", "Retainer engineering", "Implementation partners", "Boutique software shops"],
+    serviceIds: ["onboarding", "intake", "reporting"],
     caseId: "gyannova",
-    ctaLine: "Find out what your institute can stop doing by hand.",
-    faqs: [
-      { q: "Can students pay online?", a: "Yes. Razorpay checkout with UPI, cards and net banking, with receipts sent automatically." },
-      { q: "Do you build on Zoom or Google Meet?", a: "Gyannova uses Zoom with automatic class creation. We pick what fits your institute." },
-      { q: "Who owns the platform?", a: "You do. Code, domain, hosting and every account are in your name at launch." },
-    ],
-  },
-  {
-    slug: "real-estate",
-    name: "Real estate",
-    tile: "Every property enquiry answered and site visits booked.",
-    live: false,
-  },
-  {
-    slug: "local-business",
-    name: "Shops & local services",
-    tile: "A website that brings walk-ins, and WhatsApp that never sleeps.",
-    live: false,
+    ctaLine: "See which studio workflow to systemise first.",
+    faqs: sharedFaqs,
   },
 ];
 

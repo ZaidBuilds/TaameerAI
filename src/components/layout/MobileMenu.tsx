@@ -36,7 +36,7 @@ export default function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen(true)}
-        className="flex h-11 items-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-white"
+        className="flex h-11 items-center gap-2 border border-rule bg-surface px-5 text-sm font-medium text-ink"
       >
         Menu
       </button>
@@ -53,7 +53,7 @@ export default function MobileMenu() {
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="flex h-11 items-center rounded-full bg-white px-5 text-sm font-medium text-ink"
+            className="flex h-11 items-center border border-rule bg-surface px-5 text-sm font-medium text-ink"
           >
             Close
           </button>

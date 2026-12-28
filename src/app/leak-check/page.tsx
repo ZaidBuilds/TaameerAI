@@ -5,9 +5,9 @@ import { site } from "@/config/site";
 
 // The free tool every "Comment LEAK" reel sends people to (docs/strategy/GROWTH_STRATEGY_6M.md §4).
 export const metadata: Metadata = {
-  title: `Free Business Leak Check | ${site.name}`,
+  title: `Agency Ops Cost Check | ${site.name}`,
   description:
-    "Find out how much your business loses each month to missed calls, slow WhatsApp replies and manual work. Free, 2 minutes, no sign-up.",
+    "Estimate the monthly cost of unqualified first calls, manual onboarding, and weekly reporting. Free, 2 minutes, no sign-up.",
   alternates: { canonical: "/leak-check" },
 };
 
@@ -16,9 +16,9 @@ export default function LeakCheckPage() {
     <PageShell>
       <PageHeader
         eyebrow="Free tool"
-        title="Business Leak Check."
-        intro="Three places small businesses quietly lose money: missed calls, slow replies and manual work. Put in your own numbers. See your leak in rupees."
-        crumbs={[{ label: "Leak Check", href: "/leak-check" }]}
+        title="Agency ops cost check."
+        intro="Three places a 5–30 person agency loses delivery time: unqualified first calls, manual onboarding, and weekly reporting. Put in your own numbers. See the cost in USD."
+        crumbs={[{ label: "Ops cost check", href: "/leak-check" }]}
       />
       <section className="mx-auto max-w-[1400px] px-5 py-16 md:px-8">
         <LeakCheck />

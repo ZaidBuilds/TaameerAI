@@ -7,10 +7,10 @@ import Eyebrow from "@/components/ui/Eyebrow";
 
 // A real sequence, so numerals carry meaning here.
 const steps = [
-  { title: "Understand", when: "30 min, free", body: "A call about how your business runs, where time goes and what slips through." },
-  { title: "Audit", when: "Within 24 hours", body: "A written report: what to automate, what to leave alone, and the expected payoff." },
-  { title: "Implement", when: "1 to 3 weeks", body: "We build the AI system on your tools and test it with your real data." },
-  { title: "Run and improve", when: "Monthly", body: "We monitor, fix and tune it, so it gets better every month." },
+  { title: "Audit", when: "15 minutes", body: "A call on intake, onboarding, and reporting. We name the system to build first." },
+  { title: "Scope", when: "In writing", body: "Price, timeline, and the tools involved. $1,500–$2,500. 50% to start." },
+  { title: "Build", when: "7–10 days", body: "The system is built on your accounts and tested with a real record." },
+  { title: "Care", when: "$400/mo", body: "We monitor, fix, and adjust. Cancel any month." },
 ];
 
 /**

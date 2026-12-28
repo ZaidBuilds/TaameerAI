@@ -12,7 +12,7 @@ const numberWord = (n: number) => words[n] ?? String(n);
 export default function Services() {
   const groups = pillarsWithProducts();
   const total = groups.reduce((n, g) => n + g.products.length, 0);
-  const wa = whatsappLink("Hi Taameer, which service fits my business first?");
+  const wa = whatsappLink("Hi Pellworth, which system should we build first?");
 
   return (
     <section id="services" className="px-3 md:px-5">
@@ -25,7 +25,7 @@ export default function Services() {
             </h2>
           </div>
           <p data-reveal className="max-w-[44ch] text-lg text-graphite lg:col-span-5">
-            Get customers, answer them, and run the business behind them. Start with the one that leaks most. The free audit tells you which.
+            Intake, onboarding, and weekly reporting. Start with the one that leaks most. The audit names which.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export default function Services() {
               key={g.id}
               data-reveal
               style={{ "--i": gi } as React.CSSProperties}
-              className={`flex flex-col rounded-[24px] p-3 ${gi === 0 ? "bg-panel text-white" : "bg-white"}`}
+              className={`flex flex-col border border-rule p-3 ${gi === 0 ? "bg-surface text-white" : "bg-surface"}`}
             >
               <div className="p-5 pb-8">
                 <p className={`font-mono text-xs ${gi === 0 ? "text-orange" : "text-graphite"}`}>0{gi + 1}</p>
@@ -48,7 +48,7 @@ export default function Services() {
                     <Link
                       href={`/services/${s.slug}`}
                       className={`group flex items-center gap-4 rounded-[18px] p-5 transition-[background-color,transform] duration-500 ease-[var(--ease-out)] hover:-translate-y-0.5 ${
-                        gi === 0 ? "bg-white/[0.06] hover:bg-white/[0.12]" : "bg-surface hover:bg-[#ebebe8]"
+                        "bg-white/[0.04] hover:bg-white/[0.08]"
                       }`}
                     >
                       <span className="flex-1">
@@ -57,8 +57,8 @@ export default function Services() {
                       </span>
                       <span
                         aria-hidden
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-500 ease-[var(--ease-out)] group-hover:rotate-45 group-hover:bg-orange group-hover:text-white ${
-                          gi === 0 ? "bg-white/10" : "bg-white"
+                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition-[transform,background-color,color] duration-500 ease-[var(--ease-out)] group-hover:rotate-45 group-hover:bg-orange group-hover:text-[#0a0a0a] ${
+                          "bg-white/10"
                         }`}
                       >
                         <ArrowUpRight size={16} weight="bold" />
@@ -73,7 +73,7 @@ export default function Services() {
 
         <div
           data-reveal
-          className="mx-auto mt-3 flex max-w-[1400px] flex-wrap items-center justify-between gap-4 rounded-[24px] bg-white p-6 md:px-8"
+          className="mx-auto mt-3 flex max-w-[1400px] flex-wrap items-center justify-between gap-4 border border-rule bg-surface p-6 md:px-8"
         >
           <p className="text-lg font-medium">Not sure where to start? Ask us. We reply fast.</p>
           <PillButton href={wa ?? "/whatsapp"} tone="dark">

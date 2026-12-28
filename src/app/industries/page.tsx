@@ -6,7 +6,7 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: `Industries | ${site.name}`,
-  description: "Websites, AI agents and automation shaped for clinics, coaching institutes, real estate and local businesses.",
+  description: "AI systems and ops for 5–30 person recruiting, performance marketing, leadgen, and dev studio agencies.",
   alternates: { canonical: "/industries" },
 };
 
@@ -14,9 +14,9 @@ export default function IndustriesIndex() {
   return (
     <PageShell>
       <PageHeader
-        eyebrow="Industries"
-        title="Same studio. Built around how your business runs."
-        intro="Every industry loses customers in a different place. These are the ones we know best, with pages written for how they actually work."
+        eyebrow="Agencies"
+        title="Built for agencies of 5 to 30 people."
+        intro="Recruiting, performance marketing, leadgen, and dev studios lose time in the same three places: intake, onboarding, and weekly reporting."
         crumbs={[{ label: "Industries", href: "/industries" }]}
       />
 
@@ -41,7 +41,7 @@ export default function IndustriesIndex() {
           ))}
         </ul>
         <p className="mt-8 text-graphite">
-          Not listed? Most businesses lose customers in the same three places: being found, being answered and following up.{" "}
+          Not listed? If you run client delivery with a small team, the same three systems usually apply.{" "}
           <Link href="/services" className="underline underline-offset-4 hover:text-ink">See all services</Link>.
         </p>
       </section>

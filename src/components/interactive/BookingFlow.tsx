@@ -5,36 +5,35 @@ import { useRouter } from "next/navigation";
 import { site } from "@/config/site";
 
 const pains = [
-  "Missed patient or customer calls",
-  "Slow WhatsApp or ad-lead replies",
-  "Website not bringing enquiries",
-  "Manual data entry & follow-ups",
-  "Support & FAQ overload",
-  "Full AI front-desk system",
+  "Leads reach the first call unqualified",
+  "Client onboarding is rebuilt by hand",
+  "Weekly reporting takes a Friday",
+  "The same ops step repeats every client",
+  "Handoffs between tools break",
+  "We need one of the three systems first",
 ];
 
 const timelines = [
-  "This week (decision-maker ready)",
+  "This week",
   "This month",
-  "Next quarter (planning ahead)",
-  "Just exploring options",
+  "Next quarter",
+  "Just exploring",
 ];
 
 const budgets = [
-  "₹15,000 – ₹35,000",
-  "₹35,000 – ₹75,000",
-  "₹75,000+",
-  "Prefer to see the audit first",
+  "$1,500 – $2,500 fixed build",
+  "Build plus $400/mo care",
+  "Not sure yet. Start with the audit.",
 ];
 
-const base = "hide_gdpr_banner=1&background_color=ffffff&text_color=0b0c0e&primary_color=ff4f00";
+const base = "hide_gdpr_banner=1&background_color=0a0a0a&text_color=f4f4f2&primary_color=00ff88";
 
 function Chip({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="min-h-14 rounded-[16px] bg-surface px-5 text-left font-medium transition-[background-color,color,transform] duration-300 ease-[var(--ease-out)] hover:bg-ink hover:text-white focus-visible:bg-orange focus-visible:text-white active:scale-[0.98]"
+      className="min-h-14 border border-rule bg-surface px-5 text-left font-medium transition-[background-color,color,transform] duration-300 ease-[var(--ease-out)] hover:border-orange hover:text-orange focus-visible:border-orange active:scale-[0.98]"
     >
       {label}
     </button>
@@ -48,10 +47,8 @@ export default function BookingFlow() {
   const [budget, setBudget] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(false);
   const router = useRouter();
-  // Calendly only posts events to the parent when it knows the embedding domain.
   const [host, setHost] = useState("");
 
-  // Calendly posts "calendly.event_scheduled" from its iframe once a slot is booked.
   useEffect(() => {
     setHost(window.location.host);
     const onMessage = (e: MessageEvent) => {
@@ -70,9 +67,9 @@ export default function BookingFlow() {
   const src = `${site.calendly}?${base}${embed}${note ? `&a1=${encodeURIComponent(note)}` : ""}`;
 
   return (
-    <div className={`flex flex-col overflow-hidden rounded-[24px] bg-white shadow-[0_20px_60px_-30px_rgba(11,12,14,0.25)] ${step === 4 ? "min-h-[640px]" : ""}`}>
+    <div className={`flex flex-col overflow-hidden border border-rule bg-surface ${step === 4 ? "min-h-[640px]" : ""}`}>
       <div className="flex items-center justify-between px-6 pb-3 pt-5 text-sm md:px-8">
-        <span className="eyebrow text-graphite">Step {step} of 4</span>
+        <span className="eyebrow text-graphite">{"//"} Step {step} of 4</span>
         {step < 4 && (
           <button type="button" onClick={() => setSkipped(true)} className="text-graphite underline underline-offset-4 hover:text-ink">
             Skip to calendar
@@ -93,13 +90,13 @@ export default function BookingFlow() {
           </button>
         )}
       </div>
-      <div className="mx-6 h-1 overflow-hidden rounded-full bg-surface md:mx-8" aria-hidden>
-        <div className="h-full rounded-full bg-orange transition-[width] duration-700 ease-[var(--ease-out)]" style={{ width: `${(step / 4) * 100}%` }} />
+      <div className="mx-6 h-1 overflow-hidden bg-[#1c1c1c] md:mx-8" aria-hidden>
+        <div className="h-full bg-orange transition-[width] duration-700 ease-[var(--ease-out)]" style={{ width: `${(step / 4) * 100}%` }} />
       </div>
 
       {step === 1 && (
         <fieldset className="p-6 md:p-8">
-          <legend className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">What is leaking the most time or customers?</legend>
+          <legend className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">Where is the agency losing the most time?</legend>
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
             {pains.map((p) => (
               <Chip key={p} label={p} onClick={() => setPain(p)} />
@@ -122,24 +119,24 @@ export default function BookingFlow() {
 
       {step === 3 && (
         <fieldset className="p-6 md:p-8">
-          <legend className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">What setup bracket fits if the math works?</legend>
+          <legend className="text-[1.75rem] font-semibold leading-tight tracking-[-0.03em]">Which commercial shape fits?</legend>
           <div className="mt-6 grid gap-2 sm:grid-cols-2">
             {budgets.map((b) => (
               <Chip key={b} label={b} onClick={() => setBudget(b)} />
             ))}
           </div>
-          <p className="mt-6 text-sm text-graphite">Our prices stay fixed by bundle — this only helps us prepare the right blueprint.</p>
+          <p className="mt-6 text-sm text-graphite">The build stays $1,500–$2,500. This only helps us prepare the audit.</p>
         </fieldset>
       )}
 
       {step === 4 && (
         <div className="flex flex-1 flex-col">
           {note && (
-            <p role="status" className="mx-6 mt-4 rounded-[14px] bg-surface px-5 py-3 md:mx-8">
-              Audit prepared for <strong>{pain?.toLowerCase()}</strong> ({timeline?.toLowerCase()}). Pick a slot — we also confirm on WhatsApp within 5 minutes.
+            <p role="status" className="mx-6 mt-4 border border-rule bg-[#0a0a0a] px-5 py-3 md:mx-8">
+              Audit prepared for <strong>{pain?.toLowerCase()}</strong> ({timeline?.toLowerCase()}). Pick a slot.
             </p>
           )}
-          <iframe src={src} title="Book a free AI consultation with Taameer Studio on Calendly" className="min-h-[660px] w-full flex-1" />
+          <iframe src={src} title="Book a 15-minute AI Ops Audit with Pellworth on Calendly" className="min-h-[660px] w-full flex-1" />
           <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="border-t border-rule px-6 py-4 text-sm text-graphite transition-colors hover:text-orange md:px-8">
             Calendar not loading? Open it in a new tab.
           </a>

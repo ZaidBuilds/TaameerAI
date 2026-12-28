@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${base}/services/${p.slug}`,
     lastModified: now,
     changeFrequency: "monthly",
-    priority: p.id === "voice" ? 0.95 : 0.85,
+    priority: p.id === "intake" ? 0.95 : 0.85,
   }));
 
   const casePages: MetadataRoute.Sitemap = cases.map((c) => ({
@@ -51,7 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/industries/${i.slug}`,
       lastModified: now,
       changeFrequency: "monthly" as const,
-      priority: i.slug === "clinics" ? 0.95 : 0.85,
+      priority: 0.85,
     })),
   ];
 

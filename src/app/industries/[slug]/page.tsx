@@ -57,7 +57,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
               Hear it yourself. <span className="font-normal text-graphite">Ray is our demo AI receptionist.</span>
             </p>
           ) : (
-            <p className="font-semibold">Free audit first. Fixed price after.</p>
+            <p className="font-semibold">15-minute audit first. Fixed price after.</p>
           )}
           <div className="flex flex-wrap gap-3">
             {ind.rayDemo && ray ? (
@@ -65,13 +65,13 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 Call Ray now
               </a>
             ) : (
-              <Link href={site.bookHref} className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5">
+              <a href={site.bookHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5">
                 {site.cta}
-              </Link>
+              </a>
             )}
             <WhatsAppButton
               label={ind.rayDemo ? "Request a Ray demo call" : "Ask on WhatsApp"}
-              message={ind.rayDemo ? "Hi Taameer, please call me with a Ray demo for my clinic." : `Hi Taameer, I run a business in ${ind.name.toLowerCase()}.`}
+              message={ind.rayDemo ? "Hi Pellworth, please call me with a Ray demo." : `Hi Pellworth, we are a ${ind.name.toLowerCase()} team.`}
             />
           </div>
         </div>
@@ -96,8 +96,8 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       {ind.calculator && (
         <section id="calculator" className="border-t border-rule">
           <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
-            <p className="text-sm font-semibold text-orange">Missed-call calculator</p>
-            <h2 className={`${h2} mt-3`}>What do missed calls cost you?</h2>
+            <p className="text-sm font-semibold text-orange">Intake calculator</p>
+            <h2 className={`${h2} mt-3`}>What do unqualified first calls cost you?</h2>
             <div className="mt-10">
               <MissedCallCalculator />
             </div>
@@ -109,14 +109,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       {ind.packages && (
         <section id="packages" className="border-t border-rule">
           <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-8">
-            <h2 className={h2}>Three ways to start</h2>
+            <h2 className={h2}>Three systems</h2>
             <p className="mt-4 max-w-[64ch] text-graphite">
-              Fixed price in writing after the free audit. Call minutes and WhatsApp fees billed at cost. We take 4 builds/month with a 14-day conditional go-live guarantee (month 1 care waived if late when onboarding approvals arrive within 48h).
+              Fixed build $1,500–$2,500, 50% upfront. Ongoing care $400/mo. Shipped in 7–10 days.
             </p>
             <ul className="mt-10 grid gap-px border border-ink bg-ink md:grid-cols-3">
               {ind.packages.map((pk) => (
                 <li key={pk.name} className={`flex flex-col p-6 md:p-8 ${pk.featured ? "bg-orange text-[#15171a]" : "bg-sheet"}`}>
-                  {pk.featured && <p className="text-sm font-semibold">Most clinics start here</p>}
+                  {pk.featured && <p className="text-sm font-semibold">Most agencies start here</p>}
                   <h3 className="mt-1 text-2xl font-semibold tracking-tight">{pk.name}</h3>
                   <p className="mt-4 text-3xl font-semibold tabular-nums">{pk.setup}</p>
                   <p className={pk.featured ? "" : "text-graphite"}>{pk.monthly}</p>
@@ -128,12 +128,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                       </li>
                     ))}
                   </ul>
-                  <Link
+                  <a
                     href={site.bookHref}
-                    className={`mt-8 inline-flex min-h-12 items-center justify-center px-6 font-semibold ${pk.featured ? "bg-[#15171a] text-[#ff4f00]" : "border border-ink hover:bg-ink hover:text-sheet"}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`mt-8 inline-flex min-h-12 items-center justify-center px-6 font-semibold ${pk.featured ? "bg-[#0a0a0a] text-orange" : "border border-ink hover:bg-ink hover:text-sheet"}`}
                   >
                     Start with {pk.name}
-                  </Link>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -228,7 +230,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
       <PageCta
         line={ind.ctaLine ?? "Not sure where to start? The audit tells you."}
-        whatsappMessage={`Hi Taameer, I'd like a free audit. Industry: ${ind.name}.`}
+        whatsappMessage={`Hi Pellworth, I'd like a 15-minute AI Ops Audit. Agency type: ${ind.name}.`}
       />
     </PageShell>
   );
