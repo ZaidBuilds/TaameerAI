@@ -118,7 +118,7 @@ export const industries: Industry[] = [
       "For 5–30 person leadgen agencies. Intake scores inbound demand, onboarding opens the client workspace, and weekly reporting shows what was delivered without a manual tally.",
     pains: [
       { quote: "Setters call leads that were never scored.", detail: "Budget, geography, and intent sit in the form and nobody reads them before the dial." },
-      { quote: "Client delivery is counted by hand.", detail: "Appointments and qualified leads are tallied from three sheets before the weekly note." },
+      { quote: "Client delivery is counted by hand.", detail: "Qualified leads and booked calls are tallied from three sheets before the weekly note." },
       { quote: "A new client waits on the same setup.", detail: "Routing rules and the reporting sheet are rebuilt for every account." },
       { quote: "The owner finds the miss on Monday.", detail: "A source stopped sending, and the gap showed up in the client review." },
     ],

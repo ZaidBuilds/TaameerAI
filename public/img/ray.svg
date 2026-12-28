@@ -14,8 +14,8 @@
   <g transform="translate(820,470)">
     <rect x="0" y="0" width="300" height="150" rx="0" fill="#F7F7F8"/>
     <rect x="0" y="0" width="300" height="44" fill="#25D366"/>
-    <text x="20" y="30" fill="#0b3d2c" font-family="Geist, Arial, sans-serif" font-size="22" font-weight="700">WhatsApp</text>
-    <text x="20" y="85" fill="#15171A" font-family="Geist, Arial, sans-serif" font-size="22" font-weight="600">Appointment booked</text>
-    <text x="20" y="118" fill="#5E636B" font-family="Geist, Arial, sans-serif" font-size="20">Tomorrow, 11:30 AM ✓</text>
+    <text x="20" y="30" fill="#0b3d2c" font-family="Arial, sans-serif" font-size="22" font-weight="700">WhatsApp</text>
+    <text x="20" y="85" fill="#0A0A0A" font-family="Arial, sans-serif" font-size="22" font-weight="600">Call booked</text>
+    <text x="20" y="118" fill="#5E636B" font-family="Arial, sans-serif" font-size="20">Tomorrow, 11:30 AM ✓</text>
   </g>
 </svg>

@@ -61,7 +61,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           )}
           <div className="flex flex-wrap gap-3">
             {ind.rayDemo && ray ? (
-              <a href={`tel:+${ray}`} className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5">
+              <a href={`tel:+${ray}`} className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5">
                 Call Ray now
               </a>
             ) : (
@@ -115,7 +115,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
             </p>
             <ul className="mt-10 grid gap-px border border-ink bg-ink md:grid-cols-3">
               {ind.packages.map((pk) => (
-                <li key={pk.name} className={`flex flex-col p-6 md:p-8 ${pk.featured ? "bg-orange text-[#15171a]" : "bg-sheet"}`}>
+                <li key={pk.name} className={`flex flex-col p-6 md:p-8 ${pk.featured ? "bg-orange text-[#0a0a0a]" : "bg-sheet"}`}>
                   {pk.featured && <p className="text-sm font-semibold">Most agencies start here</p>}
                   <h3 className="mt-1 text-2xl font-semibold tracking-tight">{pk.name}</h3>
                   <p className="mt-4 text-3xl font-semibold tabular-nums">{pk.setup}</p>
@@ -123,7 +123,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                   <ul className="mt-6 flex-1 space-y-2 border-t border-current/20 pt-5">
                     {pk.contents.map((c) => (
                       <li key={c} className="flex gap-3">
-                        <span aria-hidden className={`mt-2 h-1.5 w-1.5 shrink-0 ${pk.featured ? "bg-[#15171a]" : "bg-orange"}`} />
+                        <span aria-hidden className={`mt-2 h-1.5 w-1.5 shrink-0 ${pk.featured ? "bg-[#0a0a0a]" : "bg-orange"}`} />
                         <span>{c}</span>
                       </li>
                     ))}

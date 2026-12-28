@@ -270,7 +270,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           </p>
           <ul className="mt-10 grid gap-px border border-ink bg-ink md:grid-cols-2">
             {detail.tiers.map((t) => (
-              <li key={t.name} className={`flex flex-col p-6 md:p-8 ${t.featured ? "bg-orange text-[#15171a]" : "bg-sheet"}`}>
+              <li key={t.name} className={`flex flex-col p-6 md:p-8 ${t.featured ? "bg-orange text-[#0a0a0a]" : "bg-sheet"}`}>
                 {t.featured ? <p className="text-sm font-semibold">Most popular</p> : <p className="text-sm font-semibold text-orange">{t.name}</p>}
                 {t.featured && <p className="text-sm font-semibold">{t.name}</p>}
                 <p className="mt-3 text-3xl font-semibold tabular-nums">{t.setup}</p>

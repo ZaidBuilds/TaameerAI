@@ -35,7 +35,7 @@ export default function WhatsAppPage() {
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-13 items-center gap-2 bg-orange px-7 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-13 items-center gap-2 bg-orange px-7 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
             >
               <WhatsAppIcon />
               <span>Open WhatsApp{num ? ` (${num})` : ""}</span>
@@ -43,7 +43,7 @@ export default function WhatsAppPage() {
           ) : (
             <a
               href={`mailto:${site.email}?subject=${encodeURIComponent("Free AI audit")}`}
-              className="inline-flex min-h-13 items-center bg-orange px-7 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-13 items-center bg-orange px-7 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
             >
               Email {site.email}
             </a>

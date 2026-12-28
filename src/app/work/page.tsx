@@ -64,7 +64,7 @@ export default function WorkIndexPage() {
                 <span className="text-sm font-semibold">{c.status}</span>
                 <Link
                   href={`/work/${c.id}`}
-                  className="inline-flex min-h-11 items-center bg-ink px-5 text-sm font-semibold text-sheet transition-colors hover:bg-orange hover:text-[#15171a]"
+                  className="inline-flex min-h-11 items-center bg-ink px-5 text-sm font-semibold text-sheet transition-colors hover:bg-orange hover:text-[#0a0a0a]"
                 >
                   Read case study →
                 </Link>

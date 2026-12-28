@@ -44,7 +44,7 @@ export default function ThankYouPage() {
               href={wa}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center gap-2 bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center gap-2 bg-orange px-6 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
             >
               <WhatsAppIcon size={18} />
               <span>Faster? Message us on WhatsApp</span>
@@ -52,7 +52,7 @@ export default function ThankYouPage() {
           ) : (
             <a
               href={`mailto:${site.email}`}
-              className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#15171a] transition-transform hover:-translate-y-0.5"
+              className="inline-flex min-h-12 items-center bg-orange px-6 font-semibold text-[#0a0a0a] transition-transform hover:-translate-y-0.5"
             >
               Email {site.email}
             </a>

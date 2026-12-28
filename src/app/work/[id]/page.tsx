@@ -179,13 +179,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ id: 
             </ul>
           {relatedService && (
             <div className="mt-10">
-              <div className="border border-ink bg-orange p-8 text-[#15171a]">
+              <div className="border border-ink bg-orange p-8 text-[#0a0a0a]">
                 <p className="text-sm font-semibold">{relatedService.what}</p>
                 <h2 className="display mt-2 text-3xl">{relatedService.name}</h2>
                 <p className="mt-4">{relatedService.body}</p>
                 <Link
                   href={`/services/${relatedService.slug}`}
-                  className="mt-8 inline-flex min-h-11 items-center border border-[#15171a] px-5 font-semibold hover:bg-[#15171a] hover:text-[#ff4f00]"
+                  className="mt-8 inline-flex min-h-11 items-center border border-[#0a0a0a] px-5 font-semibold hover:bg-[#0a0a0a] hover:text-orange"
                 >
                   Explore {relatedService.name} →
                 </Link>
